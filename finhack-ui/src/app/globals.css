@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════
+   AURORA PALETTE  —  6-color cohesive set
+   All accents share the same luminance band (~60–80 L*)
+   Backgrounds share one blue-navy hue family
+   ══════════════════════════════════════════════════════ */
+:root {
+  /* ── Backgrounds (blue-navy family, darkest → lightest) ── */
+  --bg-deep:    #03080F;
+  --bg-surface: #070F1C;
+  --bg-card:    #0C1729;
+  --bg-raised:  #102240;
+
+  /* ── Teal — primary / AI / brand ── */
+  --teal:       #2DD4BF;
+  --teal-dim:   rgba(45, 212, 191, 0.55);
+  --teal-soft:  rgba(45, 212, 191, 0.12);
+  --teal-glow:  rgba(45, 212, 191, 0.22);
+
+  /* ── Sky Blue — charts / secondary accent ── */
+  --blue:       #60A5FA;
+  --blue-dim:   rgba(96, 165, 250, 0.55);
+  --blue-soft:  rgba(96, 165, 250, 0.12);
+
+  /* ── Emerald — bullish / positive / growth ── */
+  --emerald:    #34D399;
+  --emerald-dim:rgba(52, 211, 153, 0.55);
+  --emerald-soft:rgba(52, 211, 153, 0.12);
+
+  /* ── Rose — bearish / negative / risk ── */
+  --rose:       #F87171;
+  --rose-dim:   rgba(248, 113, 113, 0.55);
+  --rose-soft:  rgba(248, 113, 113, 0.12);
+
+  /* ── Amber — neutral / caution / earnings ── */
+  --amber:      #FBBF24;
+  --amber-dim:  rgba(251, 191, 36, 0.55);
+  --amber-soft: rgba(251, 191, 36, 0.12);
+
+  /* ── Violet — spillover / network / cross-company ── */
+  --violet:     #A78BFA;
+  --violet-dim: rgba(167, 139, 250, 0.55);
+  --violet-soft:rgba(167, 139, 250, 0.12);
+
+  /* ── Borders (teal-derived) ── */
+  --border:     rgba(45, 212, 191, 0.10);
+  --border-mid: rgba(45, 212, 191, 0.22);
+  --border-hi:  rgba(45, 212, 191, 0.40);
+
+  /* ── Typography ── */
+  --text-primary:   #E8F4FF;
+  --text-secondary: #7A9BC5;
+  --text-muted:     #3D6080;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: 'Inter', 'SF Pro Display', system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle teal grid */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-mid); }
+
+/* ── Card ── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  position: relative;
+  z-index: 1;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover { border-color: var(--border-mid); }
+
+/* ── Ticker tape ── */
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.ticker-inner { animation: ticker 30s linear infinite; }
+
+/* ── Pulse ── */
+@keyframes pulse-glow { 0%,100%{opacity:1;} 50%{opacity:.45;} }
+.pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* ── Gradient text (teal → blue) ── */
+.gradient-text {
+  background: linear-gradient(130deg, #2DD4BF, #60A5FA);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+/* ── Gradient text (rose → amber) ── */
+.gradient-text-warm {
+  background: linear-gradient(130deg, #F87171, #FBBF24);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Badges ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.badge-teal   { background: var(--teal-soft);   color: var(--teal);   border: 1px solid rgba(45,212,191,.22); }
+.badge-blue   { background: var(--blue-soft);   color: var(--blue);   border: 1px solid rgba(96,165,250,.22); }
+.badge-emerald{ background: var(--emerald-soft); color: var(--emerald);border: 1px solid rgba(52,211,153,.22); }
+.badge-rose   { background: var(--rose-soft);   color: var(--rose);   border: 1px solid rgba(248,113,113,.22); }
+.badge-amber  { background: var(--amber-soft);  color: var(--amber);  border: 1px solid rgba(251,191,36,.22); }
+.badge-violet { background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(167,139,250,.22); }
+
+/* backward-compat aliases */
+.badge-cyan   { background: var(--teal-soft);   color: var(--teal);   border: 1px solid rgba(45,212,191,.22); }
+.badge-green  { background: var(--emerald-soft); color: var(--emerald);border: 1px solid rgba(52,211,153,.22); }
+.badge-orange { background: var(--amber-soft);  color: var(--amber);  border: 1px solid rgba(251,191,36,.22); }
+.badge-purple { background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(167,139,250,.22); }
+
+/* ── Tab buttons ── */
+.tab-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.tab-btn:hover { color: var(--text-primary); background: rgba(255,255,255,.04); }
+.tab-btn.active {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border-color: rgba(45,212,191,.22);
+}
+
+/* ── Number flicker ── */
+@keyframes flicker { 0%,100%{opacity:1;} 92%{opacity:1;} 93%{opacity:.8;} 94%{opacity:1;} }
+.flicker { animation: flicker 4s ease-in-out infinite; }
