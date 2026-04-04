@@ -1,16 +1,4 @@
-"""
-Person 2 — Step 3
-Build the ticker relationship map and the global spillover entity list.
-
-Project layout expected:
-  FinHack26/
-    nlp_features/
-      build_relationships.py
-
-Outputs (to current nlp_features folder):
-  - relationship_map.csv
-  - global_spillover_entities.csv
-"""
+"""Build peer relationship and global spillover seed tables."""
 
 from __future__ import annotations
 

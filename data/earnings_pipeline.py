@@ -1,20 +1,10 @@
-"""
-Case 4: Earnings Date Pipeline
--------------------------------
-Step 1 — Lock the stock universe  →  stock_universe.csv
-Step 2 — Get earnings dates       →  earnings_events.csv
-
-Run:
-    python earnings_pipeline.py
-"""
+"""Build stock universe and recent earnings-event dates."""
 
 import os
 import yfinance as yf
 import pandas as pd
 
 OUTPUT_DIR = os.path.dirname(os.path.abspath(__file__))
-
-# ── Step 1: Lock the Stock Universe ───────────────────────────────────────────
 
 UNIVERSE = [
     {"ticker": "NVDA",  "company_name": "NVIDIA Corporation",      "group_tag": "chipmaker"},
@@ -27,7 +17,6 @@ UNIVERSE = [
     {"ticker": "PLTR",  "company_name": "Palantir Technologies",    "group_tag": "enterprise_ai"},
 ]
 
-# How many past quarters to target per company
 TARGET_QUARTERS = 8
 
 
@@ -41,8 +30,6 @@ def build_stock_universe() -> pd.DataFrame:
     return df
 
 
-# ── Step 2: Get Earnings Announcement Dates ───────────────────────────────────
-
 def fetch_earnings_for_ticker(ticker: str, company_name: str) -> list[dict]:
     """
     Pull earnings dates from yfinance for one ticker.
@@ -50,7 +37,7 @@ def fetch_earnings_for_ticker(ticker: str, company_name: str) -> list[dict]:
     Targets the last TARGET_QUARTERS quarters.
     """
     stock = yf.Ticker(ticker)
-    raw = stock.earnings_dates  # MultiIndex DataFrame from yfinance
+    raw = stock.earnings_dates
 
     if raw is None or raw.empty:
         print(f"    [WARN] No data returned for {ticker}")
@@ -59,18 +46,16 @@ def fetch_earnings_for_ticker(ticker: str, company_name: str) -> list[dict]:
     df = raw.reset_index().copy()
     df.rename(columns={"Earnings Date": "earnings_date"}, inplace=True)
 
-    # Strip timezone, normalize to date only
+    # Keep dates timezone-free and normalized for stable joins.
     df["earnings_date"] = (
         pd.to_datetime(df["earnings_date"])
         .dt.tz_localize(None)
         .dt.normalize()
     )
 
-    # Drop future estimated dates (yfinance includes forward estimates)
     today = pd.Timestamp.today().normalize()
     df = df[df["earnings_date"] <= today].copy()
 
-    # Sort descending and take the last N quarters
     df.sort_values("earnings_date", ascending=False, inplace=True)
     df = df.head(TARGET_QUARTERS).copy()
 
@@ -79,8 +64,6 @@ def fetch_earnings_for_ticker(ticker: str, company_name: str) -> list[dict]:
         date = row["earnings_date"]
         date_str = date.strftime("%Y%m%d")
 
-        # yfinance sometimes exposes an "EPS Estimate" col but not time-of-day.
-        # We store it as None if unavailable — do not fabricate.
         earnings_time = None
 
         records.append({
@@ -88,7 +71,7 @@ def fetch_earnings_for_ticker(ticker: str, company_name: str) -> list[dict]:
             "ticker":        ticker,
             "company_name":  company_name,
             "earnings_date": date.strftime("%Y-%m-%d"),
-            "earnings_time": earnings_time,   # BMO / AMC / None
+            "earnings_time": earnings_time,
         })
 
     return records
@@ -122,8 +105,6 @@ def build_earnings_events(universe: pd.DataFrame) -> pd.DataFrame:
     print(f"\n  Saved → {path}")
     return df
 
-
-# ── Main ───────────────────────────────────────────────────────────────────────
 
 def main():
     print("=" * 55)

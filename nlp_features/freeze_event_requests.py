@@ -1,22 +1,4 @@
-"""
-Person 2 — Step 1
-Freeze the event request file into a clean working copy.
-
-Project layout expected:
-  FinHack26/
-    data/
-      event_text_requests.csv
-      event_model_table.csv
-    nlp_features/
-      freeze_event_requests.py
-
-Input preference (from ../data):
-  1) event_text_requests.csv
-  2) event_model_table.csv   (fallback)
-
-Output (to current nlp_features folder):
-  - person2_event_requests_frozen.csv
-"""
+"""Create a stable event_requests_frozen.csv file for NLP steps."""
 
 from __future__ import annotations
 

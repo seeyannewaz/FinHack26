@@ -1,15 +1,4 @@
-"""
-Person 2 — Step 2
-Define the source-type priority plan for text collection.
-
-Project layout expected:
-  FinHack26/
-    nlp_features/
-      define_source_types.py
-
-Output (to current nlp_features folder):
-  - source_types.csv
-"""
+"""Write source-type priorities used by the text collection pipeline."""
 
 from __future__ import annotations
 

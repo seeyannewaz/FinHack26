@@ -1,23 +1,4 @@
-"""
-Person 2 — Collect raw text events
-----------------------------------
-Inputs (expected in FinHack26/nlp_features):
-  - direct_query_manifest.csv
-  - spillover_query_manifest.csv
-
-Outputs (written to FinHack26/nlp_features):
-  - raw_text_events.csv
-  - text_collection_log.csv
-
-This script uses Google News RSS search to collect dated headline-level text for each
-manifest row. It is designed for a hackathon MVP where headlines/snippets are enough
-for downstream sentiment aggregation.
-
-Important notes:
-- It only keeps items whose publish_date falls inside the allowed window.
-- It writes one row per collected text item in the schema expected by Person 2.
-- It prefers reliability and speed over deep scraping.
-"""
+"""Collect raw text rows from Google News RSS manifests."""
 
 from __future__ import annotations
 
@@ -101,10 +82,7 @@ def parse_pubdate(value: Optional[str]) -> Optional[pd.Timestamp]:
 
 
 def build_google_news_url(query: str, date_start: str, date_end: str) -> str:
-    """
-    Google News RSS accepts search operators like after:YYYY-MM-DD before:YYYY-MM-DD.
-    We use before as the day AFTER date_end so the end date remains inclusive.
-    """
+    """Build date-bounded Google News RSS URL (inclusive end date)."""
     start = pd.Timestamp(date_start).strftime("%Y-%m-%d")
     end_plus_one = (pd.Timestamp(date_end) + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
     full_query = f"{query} after:{start} before:{end_plus_one}"

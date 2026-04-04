@@ -1,20 +1,4 @@
-"""
-Case 4: Finalize Event Model Table
-----------------------------------
-Inputs:
-    - model_ready_events.csv
-    - baseline_features.csv
-    - stock_universe.csv
-    - dropped_events.csv
-Output:
-    - event_model_table.csv
-
-Creates the final Person 1 handoff table.
-Only keeps fully valid rows.
-
-This script is schema-tolerant: it works whether model_ready_events.csv came from
-an older or newer target-generation script.
-"""
+"""Merge targets and baseline features into event_model_table.csv."""
 
 import os
 import numpy as np
@@ -51,7 +35,7 @@ def main():
     if dropped_ids:
         df = df[~df["event_id"].astype(str).isin(dropped_ids)].copy()
 
-    # Normalize / backfill optional columns depending on which target script produced the file
+    # Keep this resilient to older target-generation outputs.
     df = ensure_column(df, "sentiment_window_end", df["earnings_date"] if "earnings_date" in df.columns else np.nan)
     df = ensure_column(df, "actual_return_start_date", df["return_window_start"] if "return_window_start" in df.columns else np.nan)
     df = ensure_column(df, "actual_return_end_date", df["return_window_end"] if "return_window_end" in df.columns else np.nan)

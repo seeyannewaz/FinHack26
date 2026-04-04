@@ -1,19 +1,4 @@
-"""
-Case 4: Build Baseline Numeric Features
----------------------------------------
-Inputs:
-    - model_ready_events.csv
-    - prices_daily.csv
-Output:
-    - baseline_features.csv
-
-Builds leakage-safe numeric baseline features for each earnings event.
-
-Important leakage safeguard:
-Because earnings_time is unavailable, all baseline features are anchored on the
-LAST trading day STRICTLY BEFORE earnings_date. This conservative choice avoids
-accidentally using post-announcement market data for before-market-open reports.
-"""
+"""Build baseline market features for each earnings event."""
 
 import os
 import numpy as np
@@ -25,7 +10,7 @@ PRICES_FILE = os.path.join(BASE_DIR, "prices_daily.csv")
 OUTPUT_FILE = os.path.join(BASE_DIR, "baseline_features.csv")
 
 MARKET_TICKER = "SPY"
-SECTOR_TICKER = "QQQ"   # reasonable tech/AI proxy for this stock universe
+SECTOR_TICKER = "QQQ"
 
 
 def load_inputs():
@@ -59,7 +44,7 @@ def compute_returns_window(hist: pd.DataFrame, lookback_days: int):
 def compute_vol_pre_20d(hist: pd.DataFrame):
     if len(hist) < 21:
         return np.nan
-    window = hist.iloc[-21:].copy()  # 21 prices -> 20 daily returns
+    window = hist.iloc[-21:].copy()
     rets = window["adj_close"].pct_change().dropna()
     if len(rets) < 20:
         return np.nan

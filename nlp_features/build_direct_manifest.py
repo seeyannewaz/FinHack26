@@ -1,16 +1,4 @@
-"""
-Person 2 — Step 4
-Build the direct-company text collection manifest.
-
-Project layout expected:
-  FinHack26/
-    nlp_features/
-      build_direct_manifest.py
-      person2_event_requests_frozen.csv
-
-Output (to current nlp_features folder):
-  - direct_query_manifest.csv
-"""
+"""Build direct-company query manifest for text collection."""
 
 from __future__ import annotations
 

@@ -1,18 +1,4 @@
-"""
-Case 4: Validate Event Rows
----------------------------
-Inputs:
-    - model_ready_events.csv
-    - baseline_features.csv
-Output:
-    - dropped_events.csv
-    - validation_summary.csv
-
-Validates that each event has:
-    - target data_status == ok
-    - baseline_status == ok
-    - no missing values in required numeric columns
-"""
+"""Validate event rows before final modeling-table assembly."""
 
 import os
 import pandas as pd

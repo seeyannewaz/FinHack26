@@ -16,10 +16,9 @@ for ticker in tickers:
 
     df = df.reset_index()
 
-    # Handle possible multi-index columns
+    # yfinance can return tuple column names for some downloads.
     df.columns = [col[0] if isinstance(col, tuple) else col for col in df.columns]
 
-    # Standardize column names
     rename_map = {
         "Date": "date",
         "Open": "open",
@@ -31,10 +30,8 @@ for ticker in tickers:
     }
     df = df.rename(columns=rename_map)
 
-    # Add ticker column
     df["ticker"] = ticker
 
-    # Keep only required columns
     keep_cols = ["date", "ticker", "open", "high", "low", "close", "adj_close", "volume"]
     df = df[keep_cols]
 
@@ -42,10 +39,8 @@ for ticker in tickers:
 
 prices_daily = pd.concat(all_data, ignore_index=True)
 
-# Sort neatly
 prices_daily = prices_daily.sort_values(["ticker", "date"]).reset_index(drop=True)
 
-# Save to CSV
 prices_daily.to_csv("prices_daily.csv", index=False)
 
 print("Saved prices_daily.csv")

@@ -1,14 +1,4 @@
-"""
-Case 4: Export Event Text Requests
-----------------------------------
-Input:
-    - event_model_table.csv
-Output:
-    - event_text_requests.csv
-
-Creates the clean handoff file for Person 2 so text collection stays within the
-allowed sentiment window for each earnings event.
-"""
+"""Export the text-request handoff file for NLP collection."""
 
 import os
 import pandas as pd

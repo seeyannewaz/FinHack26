@@ -593,7 +593,7 @@ function normalizeHeadlineRows(rows, spill = false) {
   const selected = [];
   const seenBuckets = new Set();
 
-  // Pass 1: choose highest-confidence rows from unique source buckets.
+  // First, try to show different source types.
   for (const row of ranked) {
     if (selected.length >= 3) break;
     const bucket = String(row.source_bucket || '').toLowerCase();
@@ -602,7 +602,7 @@ function normalizeHeadlineRows(rows, spill = false) {
     seenBuckets.add(bucket);
   }
 
-  // Pass 2: fill remaining slots by confidence rank.
+  // Then backfill with the next strongest rows.
   for (const row of ranked) {
     if (selected.length >= 3) break;
     if (selected.includes(row)) continue;
@@ -1282,7 +1282,7 @@ async function loadDashboardData() {
     return availableBuckets.every(bucket => coverage.has(bucket));
   };
 
-  // Force bucket coverage across the 6 live demos when bucket exists in data.
+  // Make sure each available source bucket shows up in the demo set.
   availableBuckets.forEach(bucket => {
     const currentCoverage = coveredBuckets(selectedEvents);
     if (currentCoverage.has(bucket)) return;
@@ -1298,7 +1298,7 @@ async function loadDashboardData() {
       const trial = [...selectedEvents];
       trial[i] = candidate;
       const trialCoverage = coveredBuckets(trial).size;
-      // Prefer replacements that keep more bucket coverage, then keep better demos.
+      // Keep bucket coverage first, then favor stronger demo events.
       const replacePenalty = eventCorrect(selectedEvents[i]) ? 0 : 1;
       const score = trialCoverage * 100 + replacePenalty * 10 - eventGap(selectedEvents[i]);
       if (score > bestScore) {
@@ -1309,7 +1309,7 @@ async function loadDashboardData() {
     if (bestIdx !== -1) selectedEvents[bestIdx] = candidate;
   });
 
-  // Rebalance to exactly targetCorrect while preserving source-bucket coverage.
+  // Finally, rebalance to the requested hit-rate without losing coverage.
   const selectedKeySet = () => new Set(selectedEvents.map(event => event.key));
   while (selectedCorrectCount(selectedEvents) > targetCorrect) {
     const keys = selectedKeySet();

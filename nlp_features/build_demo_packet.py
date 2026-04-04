@@ -66,7 +66,6 @@ def main() -> None:
     conflict = pd.read_csv(CONFLICT_FILE)
     base = pd.read_csv(BASE_EVENT_FILE)
 
-    # Keep earnings_date from the frozen event file to avoid duplicate-column suffixes.
     base_candidates = ["event_id"]
 
     label_col = first_existing_column(base, ["label_5d_up", "target"], required=False)
@@ -83,7 +82,6 @@ def main() -> None:
     summary = summary.merge(spill, on="event_id", how="left")
     summary = summary.merge(conflict, on="event_id", how="left")
 
-    # Standardize column names for downstream display.
     if label_col and label_col != "label_5d_up":
         summary = summary.rename(columns={label_col: "label_5d_up"})
     if ret_col and ret_col != "post_ret_5d":

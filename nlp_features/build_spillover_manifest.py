@@ -1,19 +1,4 @@
-"""
-Person 2 — Step 5
-Build the spillover text collection manifest and the raw text template.
-
-Project layout expected:
-  FinHack26/
-    nlp_features/
-      build_spillover_manifest.py
-      person2_event_requests_frozen.csv
-      relationship_map.csv
-      global_spillover_entities.csv
-
-Outputs (to current nlp_features folder):
-  - spillover_query_manifest.csv
-  - raw_text_events_template.csv
-"""
+"""Build spillover query manifest and raw text template."""
 
 from __future__ import annotations
 

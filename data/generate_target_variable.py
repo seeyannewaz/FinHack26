@@ -1,29 +1,4 @@
-# generate_target_variable.py
-
-"""
-Case 4: Generate Target Variable
-----------------------------------
-Inputs :
-    - event_table.csv
-    - prices_daily.csv
-
-Output :
-    - model_ready_events.csv
-
-This script computes the forward 5-trading-day return correctly as:
-
-    forward_return_5d = (AdjClose[t+5] / AdjClose[t+1]) - 1
-
-Where:
-    t   = earnings_date
-    t+1 = first actual trading day AFTER earnings_date
-    t+5 = fifth actual trading day AFTER earnings_date
-
-Important:
-- Uses prices from your cleaned local prices_daily.csv
-- Uses adj_close
-- Avoids earnings-date timing ambiguity by starting at t+1
-"""
+"""Create the post-earnings 5-day target from actual trading days."""
 
 import os
 import pandas as pd
@@ -53,9 +28,7 @@ def load_inputs():
 
 
 def compute_event_target(prices_ticker: pd.DataFrame, earnings_date: pd.Timestamp) -> dict:
-    """
-    Compute target from t+1 to t+5 actual trading days.
-    """
+    """Compute return from first to fifth trading day after earnings."""
     future_prices = prices_ticker.loc[prices_ticker["date"] > earnings_date].copy()
     future_prices = future_prices.sort_values("date").reset_index(drop=True)
 
@@ -146,7 +119,6 @@ def compute_targets(event_table: pd.DataFrame, prices: pd.DataFrame) -> pd.DataF
 
     df = pd.DataFrame(records)
 
-    # Format date columns nicely
     for col in [
         "earnings_date",
         "sentiment_window_start",
