@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FinHack · Case 4 — AI Sentiment &amp; Earnings Prediction</title>
+<style>
+/* ── Design Tokens ───────────────────────────────────────────────── */
+:root {
+  --font-mono: 'Courier New', 'Menlo', 'Consolas', monospace;
+
+  --color-background-primary:   #ffffff;
+  --color-background-secondary: #f5f5f4;
+  --color-background-info:      #dbeafe;
+
+  --color-text-primary:   #1c1917;
+  --color-text-secondary: #44403c;
+  --color-text-tertiary:  #a8a29e;
+  --color-text-info:      #1d4ed8;
+
+  --color-border-tertiary: #e7e5e4;
+  --color-border-secondary:#d6d3d1;
+  --color-border-info:     #93c5fd;
+
+  --border-radius-md: 6px;
+  --border-radius-lg: 10px;
+}
+
+/* ── Reset & Base ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-mono, 'Courier New', monospace);
+  background: var(--color-background-secondary);
+  min-height: 100vh;
+}
+
+.dash { padding: 0; }
+
+/* ── Topbar ─────────────────────────────────────────────────────── */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; border-bottom: 0.5px solid var(--color-border-tertiary);
+  flex-wrap: wrap; gap: 8px;
+  background: var(--color-background-primary);
+}
+.brand { display: flex; align-items: baseline; gap: 8px; }
+.brand-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); letter-spacing: 0.04em; }
+.brand-tag  { font-size: 11px; color: var(--color-text-tertiary); }
+.controls   { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ctrl-label { font-size: 10px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; margin-right: 3px; }
+select, input[type=text] {
+  font-family: var(--font-mono); font-size: 12px;
+  background: var(--color-background-secondary); color: var(--color-text-primary);
+  border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md);
+  padding: 5px 8px; outline: none;
+}
+input[type=text] { width: 80px; }
+.ticker-pills { display: flex; gap: 4px; }
+.t-pill {
+  font-family: var(--font-mono); font-size: 11px; padding: 4px 10px;
+  border: 0.5px solid var(--color-border-secondary); border-radius: 20px;
+  background: transparent; color: var(--color-text-secondary); cursor: pointer;
+  transition: all 0.15s;
+}
+.t-pill.active { background: var(--color-background-info); color: var(--color-text-info); border-color: var(--color-border-info); }
+
+/* ── Layout ─────────────────────────────────────────────────────── */
+.layout { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 12px; padding: 12px 16px; }
+.left-col  { display: flex; flex-direction: column; gap: 12px; }
+.right-col { display: flex; flex-direction: column; gap: 12px; }
+
+/* ── Cards ──────────────────────────────────────────────────────── */
+.card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg); padding: 14px 16px;
+}
+.card-title {
+  font-size: 10px; font-weight: 500; color: var(--color-text-tertiary);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  padding-bottom: 10px; border-bottom: 0.5px solid var(--color-border-tertiary);
+  margin-bottom: 12px;
+}
+
+/* ── Prediction Summary ─────────────────────────────────────────── */
+.pred-hero { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: start; margin-bottom: 12px; }
+.pred-ticker { font-size: 40px; font-weight: 500; color: var(--color-text-primary); line-height: 1; letter-spacing: -0.02em; }
+.pred-meta   { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; }
+.pred-date   { font-size: 11px; color: var(--color-text-secondary); }
+.pred-dir {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 500; padding: 3px 10px;
+  border-radius: 20px; width: fit-content; margin-top: 2px;
+}
+.dir-up   { background: #EAF3DE; color: #27500A; border: 0.5px solid #C0DD97; }
+.dir-down { background: #FCEBEB; color: #791F1F; border: 0.5px solid #F7C1C1; }
+.outcome-badge {
+  font-size: 10px; font-weight: 500; padding: 4px 10px;
+  border-radius: var(--border-radius-md); letter-spacing: 0.06em;
+}
+.beat { background: #EAF3DE; color: #27500A; }
+.miss { background: #FCEBEB; color: #791F1F; }
+.prob-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.prob-block { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; }
+.prob-block-label { font-size: 9px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; }
+.prob-block-val   { font-size: 22px; font-weight: 500; color: var(--color-text-primary); line-height: 1; }
+.prob-block-val.enhanced  { color: #185FA5; }
+.prob-block-val.delta-pos { color: #3B6D11; font-size: 18px; }
+.prob-bar-wrap { height: 3px; background: var(--color-border-tertiary); border-radius: 2px; margin-top: 7px; overflow: hidden; }
+.prob-bar-fill { height: 100%; border-radius: 2px; transition: width 0.4s ease; }
+.expl-box {
+  background: var(--color-background-secondary); border-radius: var(--border-radius-md);
+  padding: 10px 12px; font-size: 12px; color: var(--color-text-secondary); line-height: 1.6;
+  border-left: 2px solid var(--color-border-info);
+}
+
+/* ── Model Comparison ───────────────────────────────────────────── */
+.mc-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.mc-table th { text-align: left; font-size: 9px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; padding: 0 8px 6px 0; font-weight: 500; }
+.mc-table td { padding: 7px 8px 7px 0; border-top: 0.5px solid var(--color-border-tertiary); vertical-align: middle; }
+.model-name  { font-weight: 500; font-size: 12px; color: var(--color-text-primary); }
+.metric-cell { display: flex; flex-direction: column; gap: 3px; }
+.metric-num  { font-size: 12px; color: var(--color-text-primary); }
+.mini-bar-wrap { height: 3px; background: var(--color-border-tertiary); border-radius: 2px; overflow: hidden; width: 60px; }
+.mini-bar-fill { height: 100%; border-radius: 2px; }
+
+/* ── Feature Importance ─────────────────────────────────────────── */
+.feat-list { display: flex; flex-direction: column; gap: 6px; }
+.feat-row  { display: flex; align-items: center; gap: 8px; }
+.feat-rank { font-size: 10px; color: var(--color-text-tertiary); width: 18px; flex-shrink: 0; }
+.feat-name { font-size: 11px; color: var(--color-text-secondary); width: 170px; flex-shrink: 0; }
+.feat-bar-wrap { flex: 1; height: 4px; background: var(--color-border-tertiary); border-radius: 2px; overflow: hidden; }
+.feat-bar-fill { height: 100%; background: #378ADD; border-radius: 2px; }
+.feat-val  { font-size: 10px; color: var(--color-text-tertiary); width: 32px; text-align: right; flex-shrink: 0; }
+
+/* ── Contagion Map ──────────────────────────────────────────────── */
+.cmap-wrap   { display: flex; justify-content: center; }
+.cmap-legend { display: flex; gap: 12px; justify-content: center; margin-top: 8px; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--color-text-tertiary); }
+.legend-dot  { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── Headlines ──────────────────────────────────────────────────── */
+.hl-section-label { font-size: 9px; color: var(--color-text-info); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; margin-bottom: 7px; }
+.hl-row  { display: flex; gap: 7px; margin-bottom: 6px; align-items: flex-start; }
+.hl-dot  { font-size: 8px; flex-shrink: 0; margin-top: 4px; }
+.hl-text { font-size: 11px; color: var(--color-text-secondary); line-height: 1.5; }
+.hl-sep  { margin: 10px 0; border: none; border-top: 0.5px solid var(--color-border-tertiary); }
+
+/* ── Explanation Card ───────────────────────────────────────────── */
+.expl-card   { background: var(--color-background-secondary); }
+.reason-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.reason-item { display: flex; gap: 10px; align-items: flex-start; }
+.reason-num  {
+  background: var(--color-background-info); color: var(--color-text-info);
+  border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 500; flex-shrink: 0;
+}
+.reason-text { font-size: 11px; color: var(--color-text-secondary); line-height: 1.6; padding-top: 2px; }
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .layout { grid-template-columns: 1fr; }
+  .pred-hero { grid-template-columns: auto 1fr; }
+  .outcome-badge { grid-column: span 2; }
+}
+</style>
+</head>
+<body>
+
+<div class="dash">
+
+<div class="topbar">
+  <div class="brand">
+    <span class="brand-name">FinHack · Case 4</span>
+    <span class="brand-tag">AI Sentiment &amp; Earnings Prediction</span>
+  </div>
+  <div class="controls">
+    <span class="ctrl-label">Event</span>
+    <select id="evt-sel">
+      <option>Q1 2025 Earnings</option>
+      <option>Q4 2024 Earnings</option>
+      <option>Q3 2024 Earnings</option>
+    </select>
+    <span class="ctrl-label">Ticker</span>
+    <input type="text" id="ticker-input" value="AAPL" maxlength="5" />
+    <div class="ticker-pills">
+      <button class="t-pill active" data-t="AAPL">AAPL</button>
+      <button class="t-pill" data-t="MSFT">MSFT</button>
+      <button class="t-pill" data-t="NVDA">NVDA</button>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="left-col">
+
+    <!-- Prediction Summary -->
+    <div class="card" id="pred-card">
+      <div class="card-title">Prediction summary</div>
+      <div class="pred-hero">
+        <div class="pred-ticker" id="pred-ticker">AAPL</div>
+        <div class="pred-meta">
+          <span class="pred-date" id="pred-date">Earnings: Apr 24, 2025</span>
+          <span class="pred-dir dir-up" id="pred-dir">▲ Predicted UP</span>
+        </div>
+        <span class="outcome-badge beat" id="pred-outcome">BEAT</span>
+      </div>
+      <div class="prob-row">
+        <div class="prob-block">
+          <div class="prob-block-label">Baseline prob</div>
+          <div class="prob-block-val" id="base-prob">61.0%</div>
+          <div class="prob-bar-wrap"><div class="prob-bar-fill" id="base-bar" style="width:61%;background:#888780"></div></div>
+        </div>
+        <div class="prob-block">
+          <div class="prob-block-label">Enhanced prob</div>
+          <div class="prob-block-val enhanced" id="enh-prob">79.0%</div>
+          <div class="prob-bar-wrap"><div class="prob-bar-fill" id="enh-bar" style="width:79%;background:#378ADD"></div></div>
+        </div>
+        <div class="prob-block">
+          <div class="prob-block-label">Δ Enhancement</div>
+          <div class="prob-block-val delta-pos" id="delta-prob">+18.0pp</div>
+        </div>
+      </div>
+      <div class="expl-box" id="pred-expl">Strong iPhone 16 cycle sentiment and positive supply-chain signals boosted model confidence. Peer contagion from TSMC's upward revision added +6pp to the enhanced signal.</div>
+    </div>
+
+    <!-- Model Comparison -->
+    <div class="card">
+      <div class="card-title">Model comparison</div>
+      <table class="mc-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Accuracy</th>
+            <th>F1</th>
+            <th>ROC-AUC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="model-name" style="color:var(--color-text-tertiary)">Baseline</span></td>
+            <td><div class="metric-cell"><span class="metric-num">61.0%</span><div class="mini-bar-wrap"><div class="mini-bar-fill" style="width:61%;background:#888780"></div></div></div></td>
+            <td><div class="metric-cell"><span class="metric-num">58.0%</span><div class="mini-bar-wrap"><div class="mini-bar-fill" style="width:58%;background:#888780"></div></div></div></td>
+            <td><div class="metric-cell"><span class="metric-num">63.0%</span><div class="mini-bar-wrap"><div class="mini-bar-fill" style="width:63%;background:#888780"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><span class="model-name" style="color:#BA7517">Base + sentiment</span></td>
+            <td><div class="metric-cell"><span class="metric-num">68.0%</span><div class="mini-bar-wrap"><div class="mini-bar-fill" style="width:68%;background:#BA7517"></div></div></div></td>
+            <td><div class="metric-cell"><span class="metric-num">65.0%</span><div class="mini-bar-wrap"><div class="mini-bar-fill" style="width:65%;background:#BA7517"></div></div></div></td>
+            <td><div class="metric-cell"><span class="metric-num">71.0%</span><div class="mini-bar-wrap"><div class="mini-bar-fill" style="width:71%;background:#BA7517"></div></div></div></td>
+          </tr>
+          <tr>
+            <td><span class="model-name" style="color:#185FA5">Enhanced</span></td>
+            <td><div class="metric-cell"><span class="metric-num">76.0%</span><div class="mini-bar-wrap"><div class="mini-bar-fill" style="width:76%;background:#185FA5"></div></div></div></td>
+            <td><div class="metric-cell"><span class="metric-num">74.0%</span><div class="mini-bar-wrap"><div class="mini-bar-fill" style="width:74%;background:#185FA5"></div></div></div></td>
+            <td><div class="metric-cell"><span class="metric-num">81.0%</span><div class="mini-bar-wrap"><div class="mini-bar-fill" style="width:81%;background:#185FA5"></div></div></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Feature Importance -->
+    <div class="card">
+      <div class="card-title">Feature importance — enhanced model</div>
+      <div class="feat-list" id="feat-list"></div>
+    </div>
+
+  </div>
+
+  <div class="right-col">
+
+    <!-- Explanation Card -->
+    <div class="card expl-card">
+      <div class="card-title">Model reasoning</div>
+      <ul class="reason-list" id="reason-list"></ul>
+    </div>
+
+    <!-- Contagion Map -->
+    <div class="card">
+      <div class="card-title">Contagion map</div>
+      <div class="cmap-wrap">
+        <svg id="cmap" width="308" height="280" style="overflow:visible"></svg>
+      </div>
+      <div class="cmap-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#639922"></div>Positive</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#BA7517"></div>Neutral</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#E24B4A"></div>Negative</div>
+        <div class="legend-item" style="gap:6px">
+          <svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="var(--color-text-tertiary)" stroke-width="1" stroke-dasharray="4 3"/></svg>
+          <span>Competitor</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Headlines -->
+    <div class="card">
+      <div class="card-title">Headlines</div>
+      <div class="hl-section-label">Company</div>
+      <div id="hl-company"></div>
+      <hr class="hl-sep">
+      <div class="hl-section-label">Spillover</div>
+      <div id="hl-spill"></div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+const DATA = {
+  AAPL: {
+    date: "Apr 24, 2025", outcome: "BEAT", dir: "UP",
+    baseProb: 0.61, enhProb: 0.79,
+    expl: "Strong iPhone 16 cycle sentiment and positive supply-chain signals boosted model confidence. Peer contagion from TSMC's upward revision added +6pp to the enhanced signal.",
+    reasons: [
+      "Sentiment momentum positive in 10-day pre-earnings window",
+      "Enhanced model confidence boosted by +18pp vs. baseline",
+      "Peer contagion from TSMC & QCOM supply chain signals incorporated",
+      "Final call: UP with 79% probability — model output: BEAT"
+    ],
+    peers: [
+      { id: "TSMC", s: 0.72, rel: "supplier" }, { id: "QCOM", s: 0.63, rel: "supplier" },
+      { id: "GOOGL", s: 0.46, rel: "competitor" }, { id: "MSFT", s: 0.55, rel: "competitor" },
+      { id: "AMZN", s: 0.58, rel: "competitor" }
+    ],
+    company_hl: [
+      { t: "Apple reports record services revenue in Q1 2025", s: "pos" },
+      { t: "iPhone 16 demand exceeds analyst expectations in Asia", s: "pos" },
+      { t: "Apple Vision Pro sales below initial projections", s: "neg" },
+      { t: "Cook signals AI features launching across all products", s: "pos" }
+    ],
+    spill_hl: [
+      { t: "TSMC raises guidance citing Apple order strength", s: "pos" },
+      { t: "QCOM chip supply secured for next two iPhone generations", s: "pos" },
+      { t: "Google Pixel 9 gains share in premium Android segment", s: "neg" }
+    ]
+  },
+  MSFT: {
+    date: "Apr 23, 2025", outcome: "MISS", dir: "DOWN",
+    baseProb: 0.54, enhProb: 0.44,
+    expl: "Azure growth commentary turned cautious pre-print. Analyst sentiment shifted negative in the 10-day window; peer signals from GOOGL's cloud miss amplified the bearish signal.",
+    reasons: [
+      "Sentiment momentum turned negative in the pre-earnings window",
+      "Enhanced model confidence reduced by 10pp vs. baseline",
+      "Peer contagion from GOOGL cloud miss incorporated as negative signal",
+      "Final call: DOWN with 56% bear probability — model output: MISS"
+    ],
+    peers: [
+      { id: "GOOGL", s: 0.37, rel: "competitor" }, { id: "AMZN", s: 0.52, rel: "competitor" },
+      { id: "ORCL", s: 0.65, rel: "partner" }, { id: "SAP", s: 0.60, rel: "competitor" }
+    ],
+    company_hl: [
+      { t: "Azure growth decelerates to 28% YoY in Q1 2025", s: "neg" },
+      { t: "Copilot enterprise adoption hits 500k paying seats", s: "pos" },
+      { t: "Microsoft faces EU antitrust scrutiny over Teams bundling", s: "neg" },
+      { t: "LinkedIn revenue grows 8% amid cooling hiring market", s: "neu" }
+    ],
+    spill_hl: [
+      { t: "Google Cloud reports first $12B quarter, beats consensus", s: "neg" },
+      { t: "Oracle cloud pivot gains momentum with enterprise clients", s: "neg" },
+      { t: "OpenAI partnership expansion boosts Azure differentiation", s: "pos" }
+    ]
+  },
+  NVDA: {
+    date: "May 21, 2025", outcome: "BEAT", dir: "UP",
+    baseProb: 0.68, enhProb: 0.87,
+    expl: "Data-center demand headlines dominated sentiment. Positive spillover from AMD's datacenter segment and hyperscaler capex announcements drove sentiment to multi-quarter highs.",
+    reasons: [
+      "Sentiment momentum strongly positive — 10-day pre-earnings window",
+      "Enhanced model confidence boosted by +19pp vs. baseline",
+      "Hyperscaler capex signals and AMD peer data incorporated",
+      "Final call: UP with 87% probability — model output: BEAT"
+    ],
+    peers: [
+      { id: "AMD", s: 0.71, rel: "competitor" }, { id: "TSMC", s: 0.74, rel: "supplier" },
+      { id: "MSFT", s: 0.62, rel: "customer" }, { id: "META", s: 0.68, rel: "customer" },
+      { id: "GOOGL", s: 0.65, rel: "customer" }
+    ],
+    company_hl: [
+      { t: "NVIDIA H200 shipments accelerate ahead of schedule", s: "pos" },
+      { t: "Data center segment revenue up 217% YoY", s: "pos" },
+      { t: "Blackwell architecture yields improving at TSMC fabs", s: "pos" },
+      { t: "NVIDIA expands AI supercluster deals with hyperscalers", s: "pos" }
+    ],
+    spill_hl: [
+      { t: "AMD MI300X gains enterprise traction at cloud providers", s: "neg" },
+      { t: "Meta commits $10B to AI infrastructure in 2025", s: "pos" },
+      { t: "Azure AI capacity constraints ease with new GPU allocations", s: "pos" }
+    ]
+  }
+};
+
+const FEATURES = [
+  { name: "Peer sentiment score",    v: 0.18 }, { name: "EPS surprise (TTM)",     v: 0.15 },
+  { name: "Options IV skew",         v: 0.13 }, { name: "Analyst revision trend",  v: 0.11 },
+  { name: "News volume (10d)",       v: 0.10 }, { name: "Revenue growth YoY",      v: 0.09 },
+  { name: "Macro sentiment index",   v: 0.08 }, { name: "Short interest Δ",        v: 0.07 },
+  { name: "Supply chain signals",    v: 0.05 }, { name: "Social mention velocity", v: 0.04 }
+];
+
+const sColor = s => s >= 0.65 ? "#639922" : s >= 0.50 ? "#BA7517" : "#E24B4A";
+const pct    = v => (v * 100).toFixed(1) + "%";
+
+function renderFeatures() {
+  const max = FEATURES[0].v;
+  document.getElementById("feat-list").innerHTML = FEATURES.map((f, i) => `
+    <div class="feat-row">
+      <span class="feat-rank">${String(i + 1).padStart(2, "0")}</span>
+      <span class="feat-name">${f.name}</span>
+      <div class="feat-bar-wrap"><div class="feat-bar-fill" style="width:${(f.v / max * 100).toFixed(1)}%;opacity:${(1 - i * 0.07).toFixed(2)}"></div></div>
+      <span class="feat-val">${pct(f.v)}</span>
+    </div>`).join("");
+}
+
+function renderDashboard(ticker) {
+  const d = DATA[ticker];
+  if (!d) return;
+
+  document.getElementById("pred-ticker").textContent = ticker;
+  document.getElementById("pred-date").textContent   = "Earnings: " + d.date;
+
+  const dirEl = document.getElementById("pred-dir");
+  dirEl.textContent = (d.dir === "UP" ? "▲" : "▼") + " Predicted " + d.dir;
+  dirEl.className   = "pred-dir " + (d.dir === "UP" ? "dir-up" : "dir-down");
+
+  const outEl = document.getElementById("pred-outcome");
+  outEl.textContent = d.outcome;
+  outEl.className   = "outcome-badge " + (d.outcome === "BEAT" ? "beat" : "miss");
+
+  document.getElementById("base-prob").textContent   = pct(d.baseProb);
+  document.getElementById("enh-prob").textContent    = pct(d.enhProb);
+  const delta = d.enhProb - d.baseProb;
+  document.getElementById("delta-prob").textContent  = (delta >= 0 ? "+" : "") + (delta * 100).toFixed(1) + "pp";
+  document.getElementById("delta-prob").className    = "prob-block-val " + (delta >= 0 ? "delta-pos" : "");
+  document.getElementById("base-bar").style.width    = pct(d.baseProb);
+  document.getElementById("enh-bar").style.width     = pct(d.enhProb);
+
+  document.getElementById("pred-expl").textContent = d.expl;
+
+  document.getElementById("reason-list").innerHTML = d.reasons.map((r, i) => `
+    <li class="reason-item">
+      <div class="reason-num">${i + 1}</div>
+      <span class="reason-text">${r}</span>
+    </li>`).join("");
+
+  const hlHTML = items => items.map(h => `
+    <div class="hl-row">
+      <span class="hl-dot" style="color:${h.s === "pos" ? "#639922" : h.s === "neg" ? "#E24B4A" : "#888780"}">●</span>
+      <span class="hl-text">${h.t}</span>
+    </div>`).join("");
+  document.getElementById("hl-company").innerHTML = hlHTML(d.company_hl);
+  document.getElementById("hl-spill").innerHTML   = hlHTML(d.spill_hl);
+
+  renderContagion(ticker, d.peers);
+}
+
+function renderContagion(ticker, peers) {
+  const svg = document.getElementById("cmap");
+  const cx = 154, cy = 138, r = 104;
+  let html = "";
+  peers.forEach((p, i) => {
+    const ang = (2 * Math.PI * i / peers.length) - Math.PI / 2;
+    const px  = cx + r * Math.cos(ang), py = cy + r * Math.sin(ang);
+    const col = sColor(p.s);
+    const dash = p.rel === "competitor" ? 'stroke-dasharray="5 3"' : '';
+    html += `<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="${col}" stroke-width="${p.s > 0.6 ? 1.5 : 1}" stroke-opacity="0.45" ${dash}/>`;
+    html += `<circle cx="${px}" cy="${py}" r="22" fill="${col}22" stroke="${col}" stroke-width="1.5"/>`;
+    html += `<text x="${px}" y="${py}" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-mono)" font-size="10" font-weight="500" fill="${col}">${p.id}</text>`;
+    html += `<text x="${px}" y="${py + 13}" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="${col}" opacity="0.75">${pct(p.s)}</text>`;
+  });
+  html += `<circle cx="${cx}" cy="${cy}" r="34" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.5"/>`;
+  html += `<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-mono)" font-size="13" font-weight="500" fill="#0C447C">${ticker}</text>`;
+  svg.innerHTML = html;
+}
+
+renderFeatures();
+renderDashboard("AAPL");
+
+document.querySelectorAll(".t-pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".t-pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const t = btn.dataset.t;
+    document.getElementById("ticker-input").value = t;
+    renderDashboard(t);
+  });
+});
+
+document.getElementById("ticker-input").addEventListener("input", e => {
+  const v = e.target.value.toUpperCase();
+  e.target.value = v;
+  if (DATA[v]) {
+    document.querySelectorAll(".t-pill").forEach(b => {
+      b.classList.toggle("active", b.dataset.t === v);
+    });
+    renderDashboard(v);
+  }
+});
+</script>
+</body>
+</html>
