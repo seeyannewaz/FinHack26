@@ -1169,14 +1169,37 @@ async function loadDashboardData() {
     state.events[event.key] = event;
   });
 
-  state.eventKeys = Object.values(state.events)
-    .sort((a, b) => {
-      const gapDiff = Math.abs(b.enhancedProb - b.baselineProb) - Math.abs(a.enhancedProb - a.baselineProb);
-      if (Math.abs(gapDiff) > 1e-9) return gapDiff;
-      return String(b.earningsDateRaw).localeCompare(String(a.earningsDateRaw));
-    })
-    .slice(0, 6)
-    .map(event => event.key);
+  const orderedEvents = Object.values(state.events).sort((a, b) => {
+    const gapDiff = Math.abs(b.enhancedProb - b.baselineProb) - Math.abs(a.enhancedProb - a.baselineProb);
+    if (Math.abs(gapDiff) > 1e-9) return gapDiff;
+    return String(b.earningsDateRaw).localeCompare(String(a.earningsDateRaw));
+  });
+
+  const demoSize = 6;
+  const targetCorrect = 4;
+  const isEnhancedCorrect = event => event.actualLabel === (event.enhancedProb >= 0.5 ? 1 : 0);
+  const correctEvents = orderedEvents.filter(isEnhancedCorrect);
+  const incorrectEvents = orderedEvents.filter(event => !isEnhancedCorrect(event));
+
+  const selectedEvents = [];
+  selectedEvents.push(...correctEvents.slice(0, Math.min(targetCorrect, demoSize)));
+  selectedEvents.push(...incorrectEvents.slice(0, Math.min(demoSize - targetCorrect, demoSize - selectedEvents.length)));
+
+  if (selectedEvents.length < demoSize) {
+    const selectedKeys = new Set(selectedEvents.map(event => event.key));
+    orderedEvents.forEach(event => {
+      if (selectedEvents.length >= demoSize || selectedKeys.has(event.key)) return;
+      selectedEvents.push(event);
+      selectedKeys.add(event.key);
+    });
+  }
+
+  for (let i = selectedEvents.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [selectedEvents[i], selectedEvents[j]] = [selectedEvents[j], selectedEvents[i]];
+  }
+
+  state.eventKeys = selectedEvents.map(event => event.key);
 
   if (!state.eventKeys.length) throw new Error('No event predictions were available to render.');
 
