@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Sentiment Spillover & Stock Prediction Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+/* ─── Reset & Base ─────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;
+  --bg1:#111118;
+  --bg2:#16161f;
+  --bg3:#1c1c28;
+  --border:rgba(255,255,255,0.07);
+  --border-strong:rgba(255,255,255,0.12);
+  --text:#f5f5f7;
+  --text2:#a1a1aa;
+  --text3:#52525b;
+  --blue:#0071e3;
+  --blue-glow:rgba(0,113,227,0.25);
+  --green:#30d158;
+  --green-glow:rgba(48,209,88,0.2);
+  --red:#ff453a;
+  --red-glow:rgba(255,69,58,0.2);
+  --purple:#bf5af2;
+  --purple-glow:rgba(191,90,242,0.2);
+  --orange:#ff9f0a;
+  --orange-glow:rgba(255,159,10,0.2);
+  --teal:#40c8e0;
+  --radius:16px;
+  --radius-sm:10px;
+  --font:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--blue);color:#fff}
+
+/* ─── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:3px}
+
+/* ─── Nav ──────────────────────────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:56px;
+  background:rgba(10,10,15,0.72);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{
+  font-size:0.9rem;font-weight:700;letter-spacing:-0.02em;
+  background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,0.6) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:4px}
+.nav-links a{
+  color:var(--text2);font-size:0.82rem;font-weight:500;
+  padding:6px 12px;border-radius:8px;text-decoration:none;
+  transition:all 0.2s ease;
+}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,0.06)}
+
+/* ─── Ticker Strip ─────────────────────────────────────────────────────────── */
+.ticker-wrap{
+  position:fixed;top:56px;left:0;right:0;z-index:999;
+  height:36px;overflow:hidden;
+  background:rgba(10,10,15,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;
+}
+.ticker-track{
+  display:flex;gap:0;
+  animation:ticker-scroll 40s linear infinite;
+  white-space:nowrap;
+}
+.ticker-track:hover{animation-play-state:paused}
+.tick-item{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:0 24px;border-right:1px solid var(--border);
+  font-size:0.76rem;font-weight:500;
+}
+.tick-sym{color:var(--text);font-weight:700}
+.tick-val{font-weight:600}
+.tick-up{color:var(--green)}
+.tick-dn{color:var(--red)}
+.tick-tier{
+  font-size:0.65rem;padding:1px 6px;border-radius:4px;font-weight:600;
+}
+.t1{background:rgba(0,113,227,0.2);color:var(--blue)}
+.t2{background:rgba(191,90,242,0.2);color:var(--purple)}
+@keyframes ticker-scroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+/* ─── Layout ───────────────────────────────────────────────────────────────── */
+main{padding-top:92px}
+section{padding:100px 0}
+.container{max-width:1200px;margin:0 auto;padding:0 40px}
+
+/* ─── Hero ─────────────────────────────────────────────────────────────────── */
+#hero{
+  min-height:calc(100vh - 92px);
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+}
+.hero-orb{
+  position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;
+}
+.orb1{width:600px;height:600px;background:rgba(0,113,227,0.12);top:-100px;right:-100px}
+.orb2{width:400px;height:400px;background:rgba(191,90,242,0.08);bottom:-50px;left:-50px}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,113,227,0.12);border:1px solid rgba(0,113,227,0.3);
+  color:var(--blue);font-size:0.75rem;font-weight:600;
+  padding:6px 14px;border-radius:20px;letter-spacing:0.06em;
+  text-transform:uppercase;margin-bottom:24px;
+}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.hero-title{
+  font-size:clamp(2.4rem,5vw,3.8rem);font-weight:800;
+  letter-spacing:-0.04em;line-height:1.08;
+  margin-bottom:20px;
+}
+.hero-title .grad{
+  background:linear-gradient(135deg,#fff 0%,rgba(0,113,227,0.8) 50%,var(--purple) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{
+  font-size:1.05rem;color:var(--text2);line-height:1.6;
+  max-width:560px;margin-bottom:48px;font-weight:400;
+}
+.hero-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:680px}
+.kpi-glass{
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius);padding:24px 20px;
+  position:relative;overflow:hidden;
+  transition:transform 0.2s ease,box-shadow 0.2s ease;
+}
+.kpi-glass:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,0.4)}
+.kpi-glass::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);
+}
+.kpi-ico{font-size:1.2rem;margin-bottom:10px}
+.kpi-n{font-size:2rem;font-weight:800;letter-spacing:-0.04em;line-height:1}
+.kpi-l{font-size:0.73rem;color:var(--text2);text-transform:uppercase;letter-spacing:0.07em;margin-top:6px;font-weight:500}
+.kpi-d{font-size:0.78rem;color:var(--text3);margin-top:4px}
+
+/* ─── Section Headers ──────────────────────────────────────────────────────── */
+.sec-eyebrow{
+  font-size:0.72rem;font-weight:600;text-transform:uppercase;
+  letter-spacing:0.1em;color:var(--text3);margin-bottom:8px;
+}
+.sec-title{
+  font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;
+  letter-spacing:-0.04em;line-height:1.1;margin-bottom:8px;
+}
+.sec-sub{font-size:0.95rem;color:var(--text2);line-height:1.6;max-width:520px;margin-bottom:48px}
+
+/* ─── Cards / Glass ─────────────────────────────────────────────────────────── */
+.glass{
+  background:rgba(255,255,255,0.025);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  backdrop-filter:blur(12px);
+  position:relative;overflow:hidden;
+}
+.glass::after{
+  content:'';position:absolute;inset:0;border-radius:var(--radius);
+  background:linear-gradient(135deg,rgba(255,255,255,0.03) 0%,transparent 60%);
+  pointer-events:none;
+}
+
+/* ─── Model Performance ─────────────────────────────────────────────────────── */
+#models{background:linear-gradient(180deg,var(--bg) 0%,var(--bg1) 100%)}
+.model-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px}
+.model-chart-wrap{padding:28px}
+.model-table{width:100%;border-collapse:separate;border-spacing:0}
+.model-table th{
+  font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;
+  color:var(--text3);padding:12px 16px;border-bottom:1px solid var(--border);
+  text-align:left;
+}
+.model-table td{
+  padding:14px 16px;font-size:0.88rem;border-bottom:1px solid var(--border);
+}
+.model-table tr:last-child td{border-bottom:none}
+.model-table tr:hover td{background:rgba(255,255,255,0.02)}
+.badge-win{
+  background:rgba(48,209,88,0.15);color:var(--green);
+  padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:700;
+}
+.model-name-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  font-weight:600;font-size:0.88rem;
+}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.charts-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px;
+}
+.chart-tile{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);overflow:hidden;
+}
+.chart-tile img{width:100%;display:block;object-fit:cover}
+.chart-caption{
+  padding:10px 14px;font-size:0.78rem;color:var(--text2);font-weight:500;
+}
+.ablation-card{
+  margin-top:24px;padding:24px 28px;
+  background:linear-gradient(135deg,rgba(255,159,10,0.06) 0%,rgba(191,90,242,0.06) 100%);
+  border:1px solid rgba(255,159,10,0.2);border-radius:var(--radius);
+  display:flex;gap:20px;align-items:flex-start;
+}
+.ablation-icon{font-size:2rem;flex-shrink:0;margin-top:2px}
+.ablation-title{font-size:0.95rem;font-weight:700;margin-bottom:6px}
+.ablation-body{font-size:0.85rem;color:var(--text2);line-height:1.6}
+
+/* ─── Spillover Network ─────────────────────────────────────────────────────── */
+#network{background:var(--bg1)}
+.network-wrap{
+  background:rgba(255,255,255,0.015);border:1px solid var(--border);
+  border-radius:20px;overflow:hidden;position:relative;
+}
+#d3-network{width:100%;height:520px;display:block}
+.network-legend{
+  position:absolute;bottom:20px;left:20px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.leg-row{display:flex;align-items:center;gap:8px;font-size:0.76rem;color:var(--text2)}
+.leg-circle{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.node-info-panel{
+  position:absolute;top:20px;right:20px;width:220px;
+  background:rgba(10,10,15,0.9);backdrop-filter:blur(20px);
+  border:1px solid var(--border-strong);border-radius:var(--radius-sm);
+  padding:16px;opacity:0;transition:opacity 0.3s ease;pointer-events:none;
+}
+.node-info-panel.visible{opacity:1;pointer-events:auto}
+.nip-title{font-size:0.78rem;font-weight:700;margin-bottom:10px;color:var(--text)}
+.nip-row{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:8px;font-size:0.76rem;
+}
+.nip-key{color:var(--text2)}
+.nip-val{font-weight:600}
+
+/* ─── Case Study ────────────────────────────────────────────────────────────── */
+#casestudy{background:linear-gradient(180deg,var(--bg1) 0%,var(--bg) 100%)}
+.event-banner{
+  padding:28px 32px;margin-bottom:36px;
+  background:linear-gradient(135deg,rgba(255,69,58,0.08) 0%,rgba(255,159,10,0.05) 100%);
+  border:1px solid rgba(255,69,58,0.2);border-radius:20px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+}
+.event-ticker{font-size:2rem;font-weight:900;letter-spacing:-0.04em}
+.event-meta{font-size:0.85rem;color:var(--text2);margin-top:4px}
+.event-outcome{text-align:right}
+.outcome-label{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:4px}
+.outcome-val{font-size:2rem;font-weight:800;letter-spacing:-0.04em;color:var(--red)}
+.case-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.headlines-wrap{padding:24px}
+.hl-section-label{
+  font-size:0.72rem;font-weight:600;text-transform:uppercase;
+  letter-spacing:0.08em;color:var(--text3);margin-bottom:14px;
+  padding-bottom:10px;border-bottom:1px solid var(--border);
+}
+.headline-item{
+  display:flex;flex-direction:column;gap:4px;
+  padding:12px 0;border-bottom:1px solid var(--border);
+}
+.headline-item:last-child{border-bottom:none}
+.hl-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hl-title{font-size:0.83rem;color:var(--text);line-height:1.4;margin-top:2px}
+.hl-meta{font-size:0.74rem;color:var(--text3)}
+.pill{padding:2px 9px;border-radius:20px;font-size:0.7rem;font-weight:700;flex-shrink:0}
+.pill-pos{background:rgba(48,209,88,0.15);color:var(--green)}
+.pill-neg{background:rgba(255,69,58,0.15);color:var(--red)}
+.pill-neu{background:rgba(255,255,255,0.07);color:var(--text2)}
+.pill-spill{background:rgba(191,90,242,0.15);color:var(--purple)}
+.score-bar-wrap{display:flex;align-items:center;gap:8px;margin-top:4px}
+.score-bar-bg{flex:1;height:3px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:2px;transition:width 0.6s ease}
+.score-val{font-size:0.72rem;font-weight:600;width:40px;text-align:right;color:var(--text2)}
+.velocity-wrap{padding:24px}
+.velocity-title{font-size:0.9rem;font-weight:700;margin-bottom:16px}
+
+/* ─── Feature Intelligence ─────────────────────────────────────────────────── */
+#features{background:var(--bg)}
+.feat-layout{display:grid;grid-template-columns:3fr 2fr;gap:32px;align-items:start}
+.feat-chart-wrap{padding:28px 28px 20px 28px}
+.feat-legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.feat-leg-item{
+  display:flex;align-items:center;gap:6px;
+  font-size:0.76rem;color:var(--text2);
+}
+.feat-leg-dot{width:8px;height:8px;border-radius:50%}
+.feat-explainer{padding:28px;display:flex;flex-direction:column;gap:12px}
+.feat-exp-title{font-size:0.9rem;font-weight:700;margin-bottom:4px}
+.feat-exp-sub{font-size:0.82rem;color:var(--text2);line-height:1.55}
+.feat-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:16px;
+  transition:border-color 0.2s;
+}
+.feat-card:hover{border-color:var(--border-strong)}
+.feat-card-name{
+  font-size:0.75rem;font-family:'SF Mono',monospace;
+  color:var(--blue);margin-bottom:6px;font-weight:600;
+}
+.feat-card-desc{font-size:0.8rem;color:var(--text2);line-height:1.5}
+
+/* ─── Footer ────────────────────────────────────────────────────────────────── */
+footer{
+  padding:40px;text-align:center;
+  border-top:1px solid var(--border);
+  color:var(--text3);font-size:0.78rem;
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────────────── */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ─── Tooltip ───────────────────────────────────────────────────────────────── */
+.tooltip-custom{
+  position:fixed;z-index:9999;pointer-events:none;
+  background:rgba(10,10,15,0.96);backdrop-filter:blur(20px);
+  border:1px solid var(--border-strong);border-radius:10px;
+  padding:12px 16px;font-size:0.8rem;color:var(--text);
+  max-width:220px;line-height:1.5;opacity:0;transition:opacity 0.15s ease;
+  box-shadow:0 8px 32px rgba(0,0,0,0.6);
+}
+.tooltip-custom.show{opacity:1}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────────── */
+@media(max-width:900px){
+  .model-grid,.case-layout,.feat-layout{grid-template-columns:1fr}
+  .charts-grid{grid-template-columns:1fr}
+  nav{padding:0 20px}
+  .container{padding:0 20px}
+  section{padding:72px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── Navigation ─────────────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-brand">AI Sentiment Spillover</div>
+  <div class="nav-links">
+    <a href="#hero">Overview</a>
+    <a href="#models">Models</a>
+    <a href="#network">Network</a>
+    <a href="#casestudy">Case Study</a>
+    <a href="#features">Features</a>
+  </div>
+</nav>
+
+<!-- ─── Ticker Strip ────────────────────────────────────────────────────────── -->
+<div class="ticker-wrap">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- ─── Main ────────────────────────────────────────────────────────────────── -->
+<main>
+
+<!-- ══════ HERO ════════════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="container">
+    <div class="fade-up">
+      <div class="hero-eyebrow">FinHack 2026 · Case 4 · UTD JSOM</div>
+      <h1 class="hero-title">
+        AI Hype Doesn't<br/>
+        <span class="grad">Stay in the AI Sector.</span>
+      </h1>
+      <p class="hero-sub">
+        We track where it goes. A sentiment spillover platform that predicts
+        post-earnings stock direction using cross-company AI sentiment signals
+        and 1,229 real news articles.
+      </p>
+      <div class="hero-kpis">
+        <div class="kpi-glass fade-up">
+          <div class="kpi-ico">📅</div>
+          <div class="kpi-n" style="color:var(--blue)">64</div>
+          <div class="kpi-l">Earnings Events</div>
+          <div class="kpi-d">8 companies · 8 quarters</div>
+        </div>
+        <div class="kpi-glass fade-up" style="transition-delay:0.1s">
+          <div class="kpi-ico">📰</div>
+          <div class="kpi-n" style="color:var(--purple)">1,229</div>
+          <div class="kpi-l">News Articles</div>
+          <div class="kpi-d">Direct + spillover sources</div>
+        </div>
+        <div class="kpi-glass fade-up" style="transition-delay:0.2s">
+          <div class="kpi-ico">📈</div>
+          <div class="kpi-n" style="color:var(--green)">+6.2pp</div>
+          <div class="kpi-l">Accuracy Lift</div>
+          <div class="kpi-d">Enhanced vs baseline model</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ MODEL PERFORMANCE ══════════════════════════════════════════════════ -->
+<section id="models">
+  <div class="container">
+    <div class="fade-up">
+      <div class="sec-eyebrow">Evaluation</div>
+      <h2 class="sec-title">Model Performance</h2>
+      <p class="sec-sub">Three models compared on a time-aware held-out test set — no future data leakage.</p>
+    </div>
+
+    <div class="model-grid fade-up">
+      <!-- Bar Chart -->
+      <div class="glass model-chart-wrap">
+        <canvas id="modelChart" height="260"></canvas>
+      </div>
+      <!-- Metrics Table -->
+      <div class="glass" style="padding:0;overflow:hidden">
+        <table class="model-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Accuracy</th>
+              <th>F1</th>
+              <th>ROC-AUC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="model-name-chip"><span class="dot" style="background:var(--blue)"></span>Baseline</span></td>
+              <td>50.0%</td>
+              <td>0.429</td>
+              <td>0.667</td>
+            </tr>
+            <tr>
+              <td><span class="model-name-chip"><span class="dot" style="background:var(--purple)"></span>+ Company Sentiment</span></td>
+              <td>43.8%</td>
+              <td>0.308</td>
+              <td>0.688</td>
+            </tr>
+            <tr>
+              <td><span class="model-name-chip"><span class="dot" style="background:var(--green)"></span>Enhanced + Spillover</span></td>
+              <td><span class="badge-win">56.2% ▲</span></td>
+              <td><span class="badge-win">0.462 ▲</span></td>
+              <td><span class="badge-win">0.792 ▲</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <!-- Stat bars -->
+        <div style="padding:20px 20px 16px;border-top:1px solid var(--border)">
+          <div style="font-size:0.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;font-weight:600">ROC-AUC comparison</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:4px">
+                <span style="color:var(--text2)">Baseline</span><span style="color:var(--text2)">0.667</span>
+              </div>
+              <div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden">
+                <div class="auc-bar" data-w="66.7" style="width:0%;height:100%;background:var(--blue);border-radius:3px;transition:width 1.2s ease 0.3s"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:4px">
+                <span style="color:var(--text2)">+ Company Sentiment</span><span style="color:var(--text2)">0.688</span>
+              </div>
+              <div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden">
+                <div class="auc-bar" data-w="68.8" style="width:0%;height:100%;background:var(--purple);border-radius:3px;transition:width 1.2s ease 0.5s"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:4px">
+                <span style="color:var(--text2)">Enhanced + Spillover</span><span style="color:var(--green);font-weight:700">0.792</span>
+              </div>
+              <div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden">
+                <div class="auc-bar" data-w="79.2" style="width:0%;height:100%;background:var(--green);border-radius:3px;transition:width 1.2s ease 0.7s"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Evaluation Charts -->
+    <div class="fade-up" style="margin-top:8px">
+      <div style="font-size:0.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:16px">Generated Evaluation Charts</div>
+      <div class="charts-grid">
+        <div class="chart-tile">
+          <img src="../modeling_eval/chart_model_comparison.png" alt="Model Comparison" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div style="display:none;height:160px;align-items:center;justify-content:center;background:var(--bg2);color:var(--text3);font-size:0.8rem">chart_model_comparison.png</div>
+          <div class="chart-caption">Model Comparison — Accuracy, F1, ROC-AUC across all three models</div>
+        </div>
+        <div class="chart-tile">
+          <img src="../modeling_eval/chart_feature_importance.png" alt="Feature Importance" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div style="display:none;height:160px;align-items:center;justify-content:center;background:var(--bg2);color:var(--text3);font-size:0.8rem">chart_feature_importance.png</div>
+          <div class="chart-caption">Feature Importance — Top features ranked by logistic regression coefficient</div>
+        </div>
+        <div class="chart-tile">
+          <img src="../modeling_eval/chart_prediction_probabilities.png" alt="Prediction Probabilities" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div style="display:none;height:160px;align-items:center;justify-content:center;background:var(--bg2);color:var(--text3);font-size:0.8rem">chart_prediction_probabilities.png</div>
+          <div class="chart-caption">Prediction Probabilities — Distribution of model confidence scores on test set</div>
+        </div>
+        <div class="chart-tile">
+          <img src="../modeling_eval/chart_sentiment_vs_return.png" alt="Sentiment vs Return" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div style="display:none;height:160px;align-items:center;justify-content:center;background:var(--bg2);color:var(--text3);font-size:0.8rem">chart_sentiment_vs_return.png</div>
+          <div class="chart-caption">Sentiment vs Return — VADER compound score vs 5-day forward return scatter</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ablation callout -->
+    <div class="ablation-card fade-up" style="margin-top:24px">
+      <div class="ablation-icon">🔬</div>
+      <div>
+        <div class="ablation-title">Ablation Insight: What Did Spillover Features Add?</div>
+        <div class="ablation-body">
+          Adding company-level sentiment alone to the baseline <em>reduced</em> accuracy from 50.0% to 43.8% —
+          individual company news is noisy. But adding <strong>cross-company spillover signals</strong>
+          (Tier-1 AI sentiment flowing to Tier-2 stocks) pushed accuracy to <strong>56.2%</strong> and
+          ROC-AUC to <strong>0.792</strong> — an 18.7% lift in AUC versus the price-only baseline.
+          This confirms that AI hype propagates across the sector and is a measurable, predictive signal.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ SPILLOVER NETWORK ══════════════════════════════════════════════════ -->
+<section id="network">
+  <div class="container">
+    <div class="fade-up">
+      <div class="sec-eyebrow">Cross-Company Signal</div>
+      <h2 class="sec-title">Sentiment Spillover Network</h2>
+      <p class="sec-sub">Click any Tier-1 node to see which companies it influences and the strength of the spillover signal.</p>
+    </div>
+    <div class="network-wrap fade-up">
+      <svg id="d3-network"></svg>
+      <div class="network-legend">
+        <div class="leg-row"><div class="leg-circle" style="background:var(--blue);box-shadow:0 0 8px var(--blue)"></div>Tier 1 — AI Core (sentiment origin)</div>
+        <div class="leg-row"><div class="leg-circle" style="background:var(--purple)"></div>Tier 2 — Spillover Target</div>
+        <div class="leg-row"><div class="leg-circle" style="background:var(--green)"></div>Positive sentiment</div>
+        <div class="leg-row"><div class="leg-circle" style="background:var(--red)"></div>Negative sentiment</div>
+      </div>
+      <div class="node-info-panel" id="nodePanel">
+        <div class="nip-title" id="nipTitle">—</div>
+        <div id="nipContent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CASE STUDY ══════════════════════════════════════════════════════════ -->
+<section id="casestudy">
+  <div class="container">
+    <div class="fade-up">
+      <div class="sec-eyebrow">Live Case Study</div>
+      <h2 class="sec-title">AMZN Earnings — Feb 2026</h2>
+      <p class="sec-sub">A 7-day sentiment window walkthrough: what the news said, what the spillover said, and what the model predicted.</p>
+    </div>
+
+    <div class="event-banner fade-up">
+      <div>
+        <div class="event-ticker">AMZN <span style="color:var(--text3);font-size:1rem;font-weight:400">Amazon.com Inc</span></div>
+        <div class="event-meta">Earnings: Feb 5, 2026 &nbsp;·&nbsp; Sentiment window: Jan 29 → Feb 5, 2026 &nbsp;·&nbsp; cloud · Tier 2</div>
+      </div>
+      <div class="event-outcome">
+        <div class="outcome-label">5-Day Outcome</div>
+        <div class="outcome-val">▼ −5.1%</div>
+        <div style="font-size:0.78rem;color:var(--text3);margin-top:4px">Model predicted: DOWN ✓</div>
+      </div>
+    </div>
+
+    <div class="case-layout fade-up">
+      <!-- Headlines -->
+      <div class="glass headlines-wrap">
+        <div class="hl-section-label">Direct Headlines (Amazon)</div>
+
+        <div class="headline-item">
+          <div class="hl-row">
+            <span class="pill pill-neg">negative</span>
+            <span style="font-size:0.74rem;color:var(--text3)">Feb 5, 2026 · CNBC</span>
+          </div>
+          <div class="hl-title">Amazon stock falls 8% on $200 billion spending forecast, earnings miss</div>
+          <div class="score-bar-wrap">
+            <div class="score-bar-bg"><div class="score-bar-fill" style="width:77.3%;background:var(--red)"></div></div>
+            <span class="score-val" style="color:var(--red)">−0.773</span>
+          </div>
+        </div>
+
+        <div class="headline-item">
+          <div class="hl-row">
+            <span class="pill pill-neg">negative</span>
+            <span style="font-size:0.74rem;color:var(--text3)">Feb 5, 2026 · Deadline</span>
+          </div>
+          <div class="hl-title">Amazon Shares Plunge After Q4 Earnings Results And Aggressive 2026 AI Spending Forecast</div>
+          <div class="score-bar-wrap">
+            <div class="score-bar-bg"><div class="score-bar-fill" style="width:12.2%;background:var(--red)"></div></div>
+            <span class="score-val" style="color:var(--red)">−0.122</span>
+          </div>
+        </div>
+
+        <div class="headline-item">
+          <div class="hl-row">
+            <span class="pill pill-neu">neutral</span>
+            <span style="font-size:0.74rem;color:var(--text3)">Feb 4, 2026 · MarketPulse</span>
+          </div>
+          <div class="hl-title">Amazon (AMZN) Earnings: The $700 billion milestone and the AI crossroads</div>
+          <div class="score-bar-wrap">
+            <div class="score-bar-bg"><div class="score-bar-fill" style="width:0%;background:var(--text3)"></div></div>
+            <span class="score-val" style="color:var(--text3)">0.000</span>
+          </div>
+        </div>
+
+        <div class="hl-section-label" style="margin-top:20px">Spillover Headlines (Tier-1 AI)</div>
+
+        <div class="headline-item">
+          <div class="hl-row">
+            <span class="pill pill-pos">positive</span>
+            <span class="pill pill-spill">NVDA spillover</span>
+            <span style="font-size:0.74rem;color:var(--text3)">Feb 3</span>
+          </div>
+          <div class="hl-title">Can AI Demand Drive NVDA Stock To $240?</div>
+          <div class="score-bar-wrap">
+            <div class="score-bar-bg"><div class="score-bar-fill" style="width:46.2%;background:var(--green)"></div></div>
+            <span class="score-val" style="color:var(--green)">+0.462</span>
+          </div>
+        </div>
+
+        <div class="headline-item">
+          <div class="hl-row">
+            <span class="pill pill-pos">positive</span>
+            <span class="pill pill-spill">GOOGL spillover</span>
+            <span style="font-size:0.74rem;color:var(--text3)">Feb 4</span>
+          </div>
+          <div class="hl-title">Google parent beats on revenue, projects significant AI spending increase</div>
+          <div class="score-bar-wrap">
+            <div class="score-bar-bg"><div class="score-bar-fill" style="width:40.2%;background:var(--green)"></div></div>
+            <span class="score-val" style="color:var(--green)">+0.402</span>
+          </div>
+        </div>
+
+        <div class="headline-item">
+          <div class="hl-row">
+            <span class="pill pill-pos">positive</span>
+            <span class="pill pill-spill">PLTR spillover</span>
+            <span style="font-size:0.74rem;color:var(--text3)">Feb 5</span>
+          </div>
+          <div class="hl-title">Palantir Is Winning The AI Race, Plain And Simple</div>
+          <div class="score-bar-wrap">
+            <div class="score-bar-bg"><div class="score-bar-fill" style="width:36.1%;background:var(--green)"></div></div>
+            <span class="score-val" style="color:var(--green)">+0.361</span>
+          </div>
+        </div>
+
+        <!-- Signal conflict callout -->
+        <div style="margin-top:16px;padding:12px 14px;background:rgba(255,159,10,0.08);border:1px solid rgba(255,159,10,0.25);border-radius:10px">
+          <div style="font-size:0.78rem;font-weight:700;color:var(--orange);margin-bottom:4px">⚠ Conflict Signal Detected</div>
+          <div style="font-size:0.78rem;color:var(--text2);line-height:1.5">
+            Spillover sentiment was <strong>positive (+0.108)</strong> while company sentiment was <strong>negative (−0.298)</strong>.
+            Gap of 0.406 triggered the <code style="background:var(--bg3);padding:1px 5px;border-radius:4px;font-size:0.72rem">signal_conflict_flag</code>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Sentiment velocity chart -->
+      <div class="glass velocity-wrap">
+        <div class="velocity-title">Sentiment Velocity — 7-Day Window</div>
+        <canvas id="velocityChart" height="200"></canvas>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div style="background:var(--bg2);border-radius:10px;padding:14px">
+              <div style="font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px">Company Sentiment</div>
+              <div style="font-size:1.4rem;font-weight:800;color:var(--red)">−0.298</div>
+              <div style="font-size:0.75rem;color:var(--text3);margin-top:2px">VADER compound mean</div>
+            </div>
+            <div style="background:var(--bg2);border-radius:10px;padding:14px">
+              <div style="font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px">Spillover Sentiment</div>
+              <div style="font-size:1.4rem;font-weight:800;color:var(--green)">+0.108</div>
+              <div style="font-size:0.75rem;color:var(--text3);margin-top:2px">Tier-1 AI mean</div>
+            </div>
+            <div style="background:var(--bg2);border-radius:10px;padding:14px">
+              <div style="font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px">AI Keyword Count</div>
+              <div style="font-size:1.4rem;font-weight:800;color:var(--blue)">48</div>
+              <div style="font-size:0.75rem;color:var(--text3);margin-top:2px">Spillover articles</div>
+            </div>
+            <div style="background:var(--bg2);border-radius:10px;padding:14px">
+              <div style="font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px">Sentiment Gap</div>
+              <div style="font-size:1.4rem;font-weight:800;color:var(--orange)">0.406</div>
+              <div style="font-size:0.75rem;color:var(--text3);margin-top:2px">Spillover − Company</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FEATURE INTELLIGENCE ═══════════════════════════════════════════════ -->
+<section id="features">
+  <div class="container">
+    <div class="fade-up">
+      <div class="sec-eyebrow">Model Internals</div>
+      <h2 class="sec-title">Feature Intelligence Panel</h2>
+      <p class="sec-sub">Top 15 features by logistic regression coefficient magnitude. Hover for plain-English explanation.</p>
+    </div>
+    <div class="feat-layout fade-up">
+      <div class="glass feat-chart-wrap">
+        <div class="feat-legend">
+          <div class="feat-leg-item"><div class="feat-leg-dot" style="background:var(--blue)"></div>Price &amp; Market</div>
+          <div class="feat-leg-item"><div class="feat-leg-dot" style="background:var(--purple)"></div>Company Sentiment</div>
+          <div class="feat-leg-item"><div class="feat-leg-dot" style="background:var(--orange)"></div>Spillover Sentiment</div>
+          <div class="feat-leg-item"><div class="feat-leg-dot" style="background:var(--red)"></div>Conflict / Hype</div>
+          <div class="feat-leg-item"><div class="feat-leg-dot" style="background:var(--teal)"></div>Event Sentiment</div>
+        </div>
+        <canvas id="featChart" height="380"></canvas>
+      </div>
+      <div class="glass feat-explainer">
+        <div style="font-size:0.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:12px">Feature Glossary</div>
+        <div class="feat-card">
+          <div class="feat-card-name">sector_ret_pre_5d</div>
+          <div class="feat-card-desc">5-day return of the sector ETF before earnings. Captures whether the whole sector was moving with momentum heading into the event.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-name">spillover_ai_keyword_count</div>
+          <div class="feat-card-desc">Number of AI-related keywords found in Tier-1 spillover articles. High counts = more AI hype flowing from core companies into the target stock's window.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-name">ret_pre_20d</div>
+          <div class="feat-card-desc">20-day price return before earnings. A momentum signal — stocks that have been rising tend to see higher post-earnings expectations.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-name">company_sent_last3d_mean</div>
+          <div class="feat-card-desc">Average VADER sentiment of company news in the final 3 days before earnings — the most recent signal, often the most predictive.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-card-name">spillover_avg_confidence</div>
+          <div class="feat-card-desc">Average confidence score of spillover sentiment classifications. High confidence = stronger, clearer signal from Tier-1 companies.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ─── Footer ───────────────────────────────────────────────────────────────── -->
+<footer>
+  <div>AI Hype Decoded · FinHack 2026 · UTD JSOM Finance Lab &nbsp;·&nbsp; Built with VADER NLP + Logistic Regression</div>
+  <div style="margin-top:6px;color:var(--text3)">8 tickers · 64 events · 39 features · 1,229 articles</div>
+</footer>
+
+<!-- ─── Tooltip ───────────────────────────────────────────────────────────────── -->
+<div class="tooltip-custom" id="tooltip"></div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════════════════
+   DATA
+══════════════════════════════════════════════════════════════════════════════ */
+const TICKER_DATA = [
+  {sym:'NVDA', sent:'+0.42', tier:1, dir:'up'},
+  {sym:'MSFT', sent:'+0.24', tier:1, dir:'up'},
+  {sym:'GOOGL',sent:'+0.31', tier:1, dir:'up'},
+  {sym:'META', sent:'+0.18', tier:1, dir:'up'},
+  {sym:'AMD',  sent:'-0.14', tier:1, dir:'dn'},
+  {sym:'AMZN', sent:'-0.30', tier:2, dir:'dn'},
+  {sym:'CRM',  sent:'+0.09', tier:2, dir:'up'},
+  {sym:'PLTR', sent:'+0.36', tier:2, dir:'up'},
+  {sym:'ADBE', sent:'+0.11', tier:2, dir:'up'},
+  {sym:'JPM',  sent:'+0.05', tier:2, dir:'up'},
+];
+
+const FEATURE_DATA = [
+  {name:'sector_ret_pre_5d',    val:1.196, cat:'price'},
+  {name:'spillover_ai_kw_count',val:1.184, cat:'spillover'},
+  {name:'ret_pre_20d',          val:0.938, cat:'price'},
+  {name:'company_ai_kw_count',  val:0.666, cat:'company'},
+  {name:'company_sent_last3d',  val:0.651, cat:'company'},
+  {name:'spillover_avg_conf',   val:0.616, cat:'spillover'},
+  {name:'company_sent_neg_ct',  val:0.565, cat:'company'},
+  {name:'company_hype_kw_ct',   val:0.550, cat:'company'},
+  {name:'company_sent_std',     val:0.513, cat:'company'},
+  {name:'volume_ratio_pre_5d',  val:0.435, cat:'price'},
+  {name:'event_sent_weighted',  val:0.424, cat:'event'},
+  {name:'event_sent_mean',      val:0.424, cat:'event'},
+  {name:'peer_sent_doc_count',  val:0.326, cat:'spillover'},
+  {name:'company_sent_pos_ct',  val:0.262, cat:'company'},
+  {name:'signal_conflict_flag', val:0.253, cat:'conflict'},
+];
+
+const CAT_COLORS = {
+  price:    '#0071e3',
+  company:  '#bf5af2',
+  spillover:'#ff9f0a',
+  event:    '#40c8e0',
+  conflict: '#ff453a',
+};
+
+const FEAT_DESC = {
+  'sector_ret_pre_5d':    'Sector ETF return in the 5 days before earnings',
+  'spillover_ai_kw_count':'AI keyword count in Tier-1 spillover articles',
+  'ret_pre_20d':          '20-day price return before earnings announcement',
+  'company_ai_kw_count':  'AI keyword count in direct company news',
+  'company_sent_last3d':  'Mean sentiment in final 3 days of window',
+  'spillover_avg_conf':   'Average confidence of spillover sentiment scores',
+  'company_sent_neg_ct':  'Count of negative-sentiment articles about the company',
+  'company_hype_kw_ct':   'Hype keyword count in company news',
+  'company_sent_std':     'Standard deviation of company sentiment — high = noisy signal',
+  'volume_ratio_pre_5d':  'Trading volume ratio vs 20-day average',
+  'event_sent_weighted':  'Confidence-weighted event-day sentiment',
+  'event_sent_mean':      'Mean sentiment on the earnings announcement day',
+  'peer_sent_doc_count':  'Number of peer-company news articles collected',
+  'company_sent_pos_ct':  'Count of positive-sentiment articles about the company',
+  'signal_conflict_flag': 'Flag: spillover and company sentiment point in opposite directions',
+};
+
+const VELOCITY_DATA = {
+  labels:['Jan 29','Jan 30','Jan 31','Feb 1','Feb 2','Feb 3','Feb 4','Feb 5'],
+  company: [-0.12, -0.18, -0.08, -0.22, -0.31, -0.35, -0.42, -0.30],
+  spillover:[0.05,  0.08,  0.12,  0.06,  0.15,  0.25,  0.30,  0.11],
+};
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   TICKER STRIP
+══════════════════════════════════════════════════════════════════════════════ */
+function buildTicker() {
+  const track = document.getElementById('tickerTrack');
+  const items = [...TICKER_DATA, ...TICKER_DATA]; // double for seamless loop
+  let html = '';
+  items.forEach(t => {
+    html += `<div class="tick-item">
+      <span class="tick-sym">${t.sym}</span>
+      <span class="tick-tier ${t.tier===1?'t1':'t2'}">${t.tier===1?'Tier 1':'Tier 2'}</span>
+      <span class="tick-val ${t.dir==='up'?'tick-up':'tick-dn'}">${t.sent}</span>
+    </div>`;
+  });
+  track.innerHTML = html;
+}
+buildTicker();
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   SCROLL FADE-IN
+══════════════════════════════════════════════════════════════════════════════ */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // Trigger AUC bars when model section visible
+      if(e.target.closest('#models')){
+        document.querySelectorAll('.auc-bar').forEach(b=>{
+          b.style.width = b.dataset.w + '%';
+        });
+      }
+    }
+  });
+}, {threshold:0.12});
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   CHART.JS — MODEL PERFORMANCE
+══════════════════════════════════════════════════════════════════════════════ */
+Chart.defaults.color = '#71717a';
+Chart.defaults.font.family = '-apple-system,BlinkMacSystemFont,Inter,sans-serif';
+
+const modelCtx = document.getElementById('modelChart').getContext('2d');
+new Chart(modelCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Accuracy', 'F1 Score', 'ROC-AUC'],
+    datasets: [
+      {
+        label: 'Baseline',
+        data: [0.500, 0.429, 0.667],
+        backgroundColor: 'rgba(0,113,227,0.7)',
+        borderRadius: 6,
+        borderSkipped: false,
+      },
+      {
+        label: '+ Company Sentiment',
+        data: [0.438, 0.308, 0.688],
+        backgroundColor: 'rgba(191,90,242,0.7)',
+        borderRadius: 6,
+        borderSkipped: false,
+      },
+      {
+        label: 'Enhanced + Spillover',
+        data: [0.562, 0.462, 0.792],
+        backgroundColor: 'rgba(48,209,88,0.8)',
+        borderRadius: 6,
+        borderSkipped: false,
+      },
+    ],
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    animation: {duration: 1000, easing: 'easeOutQuart'},
+    plugins: {
+      legend: {
+        labels: {color:'#a1a1aa', boxWidth:12, boxHeight:12, borderRadius:4, padding:16, font:{size:11}},
+      },
+      tooltip: {
+        backgroundColor:'rgba(22,22,31,0.96)',
+        borderColor:'rgba(255,255,255,0.1)',
+        borderWidth:1,
+        padding:10,
+        titleColor:'#f5f5f7',
+        bodyColor:'#a1a1aa',
+        callbacks: {
+          label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(3)}`,
+        },
+      },
+    },
+    scales: {
+      x: {grid:{color:'rgba(255,255,255,0.04)'}, ticks:{color:'#71717a',font:{size:11}}},
+      y: {
+        grid:{color:'rgba(255,255,255,0.04)'},
+        ticks:{color:'#71717a',font:{size:11},callback:v=>v.toFixed(2)},
+        min:0, max:1.05,
+      },
+    },
+  },
+});
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   CHART.JS — SENTIMENT VELOCITY
+══════════════════════════════════════════════════════════════════════════════ */
+const velCtx = document.getElementById('velocityChart').getContext('2d');
+new Chart(velCtx, {
+  type: 'line',
+  data: {
+    labels: VELOCITY_DATA.labels,
+    datasets: [
+      {
+        label: 'Company Sentiment',
+        data: VELOCITY_DATA.company,
+        borderColor: '#ff453a',
+        backgroundColor: 'rgba(255,69,58,0.1)',
+        fill: true,
+        tension: 0.4,
+        pointBackgroundColor: '#ff453a',
+        pointRadius: 4,
+        pointHoverRadius: 6,
+        borderWidth: 2,
+      },
+      {
+        label: 'Spillover Sentiment',
+        data: VELOCITY_DATA.spillover,
+        borderColor: '#30d158',
+        backgroundColor: 'rgba(48,209,88,0.08)',
+        fill: true,
+        tension: 0.4,
+        pointBackgroundColor: '#30d158',
+        pointRadius: 4,
+        pointHoverRadius: 6,
+        borderWidth: 2,
+      },
+    ],
+  },
+  options: {
+    responsive: true,
+    animation: {duration: 1200, easing: 'easeOutQuart'},
+    plugins: {
+      legend: {labels:{color:'#a1a1aa',boxWidth:10,boxHeight:10,padding:12,font:{size:11}}},
+      tooltip: {
+        backgroundColor:'rgba(22,22,31,0.96)',
+        borderColor:'rgba(255,255,255,0.1)',
+        borderWidth:1,
+        padding:10,
+        titleColor:'#f5f5f7',
+        bodyColor:'#a1a1aa',
+        callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(3)}`},
+      },
+    },
+    scales: {
+      x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#71717a',font:{size:10}}},
+      y:{
+        grid:{color:'rgba(255,255,255,0.04)'},
+        ticks:{color:'#71717a',font:{size:10},callback:v=>v.toFixed(2)},
+      },
+    },
+  },
+});
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   CHART.JS — FEATURE IMPORTANCE
+══════════════════════════════════════════════════════════════════════════════ */
+const tooltip = document.getElementById('tooltip');
+const featCtx = document.getElementById('featChart').getContext('2d');
+
+const featSorted = [...FEATURE_DATA].reverse(); // smallest to largest for horizontal bar
+const featChart = new Chart(featCtx, {
+  type: 'bar',
+  data: {
+    labels: featSorted.map(f => f.name),
+    datasets: [{
+      data: featSorted.map(f => f.val),
+      backgroundColor: featSorted.map(f => CAT_COLORS[f.cat] + 'cc'),
+      borderRadius: 4,
+      borderSkipped: false,
+    }],
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: {duration: 1200, easing: 'easeOutQuart'},
+    plugins: {
+      legend: {display: false},
+      tooltip: {
+        enabled: false,
+        external: ctx => {
+          const {chart, tooltip: tt} = ctx;
+          if(tt.opacity === 0){tooltip.classList.remove('show');return}
+          const idx = tt.dataPoints[0].dataIndex;
+          const feat = featSorted[idx];
+          const desc = FEAT_DESC[feat.name] || '';
+          tooltip.innerHTML = `<strong style="color:${CAT_COLORS[feat.cat]}">${feat.name}</strong><br/>${desc}<br/><span style="color:#71717a;font-size:0.72rem">Coefficient: ${feat.val.toFixed(3)}</span>`;
+          const {x, y} = tt.caretOffset ? tt : {x: tt.caretX, y: tt.caretY};
+          const pos = chart.canvas.getBoundingClientRect();
+          tooltip.style.left = pos.left + window.scrollX + tt.caretX + 16 + 'px';
+          tooltip.style.top  = pos.top  + window.scrollY + tt.caretY - 20 + 'px';
+          tooltip.classList.add('show');
+        },
+      },
+    },
+    scales: {
+      x:{
+        grid:{color:'rgba(255,255,255,0.04)'},
+        ticks:{color:'#71717a',font:{size:10}},
+        min:0,
+      },
+      y:{
+        grid:{display:false},
+        ticks:{color:'#a1a1aa',font:{size:10.5}},
+      },
+    },
+  },
+});
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   D3 — SPILLOVER NETWORK
+══════════════════════════════════════════════════════════════════════════════ */
+(function buildNetwork(){
+  const svg = d3.select('#d3-network');
+  const W = svg.node().clientWidth || 900;
+  const H = 520;
+  svg.attr('viewBox', `0 0 ${W} ${H}`);
+
+  const nodes = [
+    // Tier 1
+    {id:'NVDA', tier:1, label:'NVDA', sent:0.42,  fx:W*0.35, fy:H*0.28},
+    {id:'MSFT', tier:1, label:'MSFT', sent:0.24,  fx:W*0.55, fy:H*0.20},
+    {id:'GOOGL',tier:1, label:'GOOGL',sent:0.31,  fx:W*0.65, fy:H*0.40},
+    {id:'META', tier:1, label:'META', sent:0.18,  fx:W*0.50, fy:H*0.55},
+    {id:'AMD',  tier:1, label:'AMD',  sent:-0.14, fx:W*0.28, fy:H*0.50},
+    // Tier 2
+    {id:'AMZN', tier:2, label:'AMZN', sent:-0.30, fx:W*0.12, fy:H*0.18},
+    {id:'CRM',  tier:2, label:'CRM',  sent:0.09,  fx:W*0.82, fy:H*0.20},
+    {id:'PLTR', tier:2, label:'PLTR', sent:0.36,  fx:W*0.88, fy:H*0.60},
+    {id:'ADBE', tier:2, label:'ADBE', sent:0.11,  fx:W*0.15, fy:H*0.72},
+    {id:'JPM',  tier:2, label:'JPM',  sent:0.05,  fx:W*0.48, fy:H*0.82},
+  ];
+
+  // Spillover edge weights
+  const links = [
+    {source:'NVDA', target:'AMZN', w:0.85},
+    {source:'NVDA', target:'ADBE', w:0.70},
+    {source:'NVDA', target:'CRM',  w:0.60},
+    {source:'NVDA', target:'PLTR', w:0.55},
+    {source:'MSFT', target:'CRM',  w:0.80},
+    {source:'MSFT', target:'JPM',  w:0.65},
+    {source:'MSFT', target:'AMZN', w:0.72},
+    {source:'GOOGL',target:'AMZN', w:0.78},
+    {source:'GOOGL',target:'ADBE', w:0.50},
+    {source:'GOOGL',target:'PLTR', w:0.45},
+    {source:'META', target:'ADBE', w:0.55},
+    {source:'META', target:'CRM',  w:0.40},
+    {source:'AMD',  target:'AMZN', w:0.60},
+    {source:'AMD',  target:'JPM',  w:0.35},
+    {source:'AMD',  target:'PLTR', w:0.48},
+  ];
+
+  function sentColor(s){ return s > 0.1 ? '#30d158' : s < -0.05 ? '#ff453a' : '#6b7280' }
+
+  // Glow filter
+  const defs = svg.append('defs');
+  const glow = defs.append('filter').attr('id','glow').attr('x','-50%').attr('y','-50%').attr('width','200%').attr('height','200%');
+  glow.append('feGaussianBlur').attr('stdDeviation','4').attr('result','blur');
+  const merge = glow.append('feMerge');
+  merge.append('feMergeNode').attr('in','blur');
+  merge.append('feMergeNode').attr('in','SourceGraphic');
+
+  const glow2 = defs.append('filter').attr('id','glow2').attr('x','-100%').attr('y','-100%').attr('width','300%').attr('height','300%');
+  glow2.append('feGaussianBlur').attr('stdDeviation','8').attr('result','blur');
+  const merge2 = glow2.append('feMerge');
+  merge2.append('feMergeNode').attr('in','blur');
+  merge2.append('feMergeNode').attr('in','SourceGraphic');
+
+  // Draw links
+  const linkG = svg.append('g');
+  const linkEls = linkG.selectAll('line')
+    .data(links).join('line')
+    .attr('stroke', d => {
+      const src = nodes.find(n => n.id === d.source);
+      return sentColor(src.sent);
+    })
+    .attr('stroke-opacity', d => 0.15 + d.w * 0.3)
+    .attr('stroke-width', d => d.w * 2.5)
+    .attr('x1', d => nodes.find(n=>n.id===d.source).fx)
+    .attr('y1', d => nodes.find(n=>n.id===d.source).fy)
+    .attr('x2', d => nodes.find(n=>n.id===d.target).fx)
+    .attr('y2', d => nodes.find(n=>n.id===d.target).fy);
+
+  // Animated particles on links
+  links.forEach((lnk, i) => {
+    const src = nodes.find(n=>n.id===lnk.source);
+    const tgt = nodes.find(n=>n.id===lnk.target);
+    const color = sentColor(src.sent);
+
+    const particle = svg.append('circle')
+      .attr('r', 2.5)
+      .attr('fill', color)
+      .attr('opacity', 0.8)
+      .attr('filter', 'url(#glow)');
+
+    function animate() {
+      const delay = Math.random() * 4000;
+      particle
+        .attr('cx', src.fx).attr('cy', src.fy)
+        .transition().delay(delay).duration(2000 + Math.random()*1500)
+        .ease(d3.easeLinear)
+        .attr('cx', tgt.fx).attr('cy', tgt.fy)
+        .transition().duration(0)
+        .on('end', animate);
+    }
+    animate();
+  });
+
+  // Draw nodes
+  const nodeG = svg.append('g');
+  const nodeEls = nodeG.selectAll('g')
+    .data(nodes).join('g')
+    .attr('transform', d => `translate(${d.fx},${d.fy})`)
+    .style('cursor', 'pointer');
+
+  // Outer glow ring for T1
+  nodeEls.filter(d=>d.tier===1).append('circle')
+    .attr('r', 28)
+    .attr('fill', 'none')
+    .attr('stroke', d => sentColor(d.sent))
+    .attr('stroke-width', 1)
+    .attr('stroke-opacity', 0.3)
+    .attr('filter', 'url(#glow)');
+
+  // Main circle
+  nodeEls.append('circle')
+    .attr('r', d => d.tier === 1 ? 22 : 16)
+    .attr('fill', d => {
+      const c = sentColor(d.sent);
+      return d.tier===1 ? c + '22' : c + '12';
+    })
+    .attr('stroke', d => sentColor(d.sent))
+    .attr('stroke-width', d => d.tier===1 ? 2 : 1.5)
+    .attr('filter', d => d.tier===1 ? 'url(#glow2)' : 'none');
+
+  // Label
+  nodeEls.append('text')
+    .text(d => d.label)
+    .attr('text-anchor','middle')
+    .attr('dy','0.35em')
+    .attr('font-size', d => d.tier===1 ? 11 : 10)
+    .attr('font-weight', d => d.tier===1 ? 700 : 600)
+    .attr('font-family', '-apple-system,BlinkMacSystemFont,Inter,sans-serif')
+    .attr('fill', d => sentColor(d.sent));
+
+  // Sentiment badge
+  nodeEls.append('text')
+    .text(d => (d.sent >= 0 ? '+' : '') + d.sent.toFixed(2))
+    .attr('text-anchor','middle')
+    .attr('dy', d => d.tier===1 ? '2.2em' : '2em')
+    .attr('font-size', 8)
+    .attr('font-family', '-apple-system,BlinkMacSystemFont,Inter,sans-serif')
+    .attr('fill', d => sentColor(d.sent))
+    .attr('opacity', 0.8);
+
+  // Pulse animation for T1 nodes
+  function pulseNodes(){
+    nodeEls.filter(d=>d.tier===1).selectAll('circle:first-child')
+      .transition().duration(1500).ease(d3.easeSinInOut)
+      .attr('r', 32).attr('stroke-opacity', 0.08)
+      .transition().duration(1500).ease(d3.easeSinInOut)
+      .attr('r', 28).attr('stroke-opacity', 0.3)
+      .on('end', pulseNodes);
+  }
+  pulseNodes();
+
+  // Click interaction
+  const panel = document.getElementById('nodePanel');
+  const nipTitle = document.getElementById('nipTitle');
+  const nipContent = document.getElementById('nipContent');
+
+  nodeEls.on('click', (evt, d) => {
+    if(d.tier !== 1){return}
+    const targets = links.filter(l=>l.source===d.id).map(l=>({
+      id:l.target, w:l.w
+    })).sort((a,b)=>b.w-a.w);
+
+    nipTitle.textContent = `${d.id} Spillover Targets`;
+    nipContent.innerHTML = targets.map(t => `
+      <div class="nip-row">
+        <span class="nip-key">${t.id}</span>
+        <span class="nip-val" style="color:${sentColor(d.sent)}">
+          ${(t.w*100).toFixed(0)}%
+        </span>
+      </div>
+    `).join('') + `
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.07);font-size:0.74rem;color:#52525b">
+        Sentiment: <span style="color:${sentColor(d.sent)};font-weight:700">${d.sent >= 0 ? '+' : ''}${d.sent}</span>
+      </div>
+    `;
+    panel.classList.add('visible');
+
+    // Highlight relevant links
+    linkEls.attr('stroke-opacity', l =>
+      l.source === d.id ? 0.7 : 0.05
+    ).attr('stroke-width', l =>
+      l.source === d.id ? l.w * 3 : 0.5
+    );
+  });
+
+  // Click elsewhere to reset
+  svg.on('click', (evt) => {
+    if(evt.target === svg.node() || evt.target.tagName === 'svg'){
+      panel.classList.remove('visible');
+      linkEls
+        .attr('stroke-opacity', d => 0.15 + d.w * 0.3)
+        .attr('stroke-width', d => d.w * 2.5);
+    }
+  });
+})();
+</script>
+</body>
+</html>
