@@ -1,76 +1,76 @@
-# FinHack 2026 — Case 4: AI Hype Decoded
+# FinHack26 - AI Sentiment Spillover Stock Predictor
 
-**Multi-Source Sentiment Spillover and Stock Price Prediction**
+FinHack26 predicts whether a company's stock will move **up or down over the 5 trading days after earnings**.  
+The app combines:
+- baseline market/price features,
+- direct company sentiment,
+- cross-company and regulation/event spillover sentiment,
+- and a dashboard to explore model outputs and case studies.
 
-> Predict whether a stock's 5-trading-day return after earnings is positive or negative using AI-related sentiment signals and spillover effects.
-
----
-
-## Team Structure
-
-| Person | Role | Key Tasks |
-|--------|------|-----------|
-| **Person 1** | Data + Event Pipeline | Earnings dates, price data, event table, target variable, time-safe windows |
-| **Person 2** | NLP / Sentiment / Spillovers | Sentiment extraction, keyword counts, transcript/news cleaning, spillover features |
-| **Person 3** | Modeling + Evaluation | Baseline model, enhanced model, time-aware train/test split, performance charts, ablation |
-| **Person 4** | Dashboard + Presentation | Visualizations, slides, demo |
-
----
-
-## Project Structure
-
-```
-FinHack26/
-├── data/
-│   ├── earnings_pipeline.py   # Person 1 — fetch & clean earnings dates
-│   └── earnings_dates.csv     # Generated output (git-ignored if large)
-├── requirements.txt
-└── README.md
-```
-
----
-
-## Setup
+## Clone the repository
 
 ```bash
-# Clone the repo
 git clone https://github.com/seeyannewaz/FinHack26.git
 cd FinHack26
-
-# Install dependencies
-pip install -r requirements.txt
 ```
 
----
-
-## Person 1 — Running the Earnings Pipeline
+## Install dependencies
 
 ```bash
-cd data
-python earnings_pipeline.py
+py -m pip install --upgrade pip
+py -m pip install -r requirements.txt
 ```
 
-**Output:** `data/earnings_dates.csv` with columns:
+## Run the app (dashboard)
 
-| Column | Description |
-|--------|-------------|
-| `ticker` | Stock ticker symbol |
-| `earnings_date` | Announcement date (YYYY-MM-DD, no timezone) |
-| `sentiment_window_start` | `earnings_date - 7 days` (start of NLP window) |
-| `return_window_end` | `earnings_date + 7 days` (approx end of return window) |
-| `year` | Year of earnings event |
-| `quarter` | Q1 / Q2 / Q3 / Q4 |
+The repository already includes generated CSV outputs, so you can run the dashboard immediately.
 
----
+```bash
+py -m http.server 8000
+```
 
-## Data Leakage Controls (Per Case Requirements)
+Then open:
 
-- Sentiment features use **only** data from the **7-day window ending on** the earnings date
-- Price return is computed **after** the earnings date (5 trading days forward)
-- Train/test split is **time-aware** — no future data leaks into training
+- `http://localhost:8000/dashboard/index.html`
 
----
+## Rebuild pipeline outputs (optional, from raw scripts)
 
-## Tickers Covered
+Run these from the repository root in order.
 
-NVDA, MSFT, GOOGL, META, AMZN, AMD, INTC, ORCL, CRM, TSLA, PLTR, SNOW, AI, PATH, BBAI
+### 1) Build base event + market data tables
+
+```bash
+py data/earnings_pipeline.py
+py data/build_event_table.py
+py data/prices_daily.py
+py data/generate_target_variable.py
+py data/build_baseline_features.py
+py data/validate_events.py
+py data/finalize_event_model_table.py
+py data/export_event_text_requests.py
+```
+
+### 2) Build NLP/sentiment features
+
+```bash
+py nlp_features/run_nlp_feature_pipeline.py
+```
+
+### 3) Train/evaluate models + generate dashboard artifacts
+
+```bash
+py modeling_eval/run_modeling_pipeline.py
+```
+
+### 4) Serve dashboard
+
+```bash
+py -m http.server 8000
+```
+
+Open `http://localhost:8000/dashboard/index.html`.
+
+## Notes
+
+- The pipeline uses **time-safe windows** to reduce leakage risk.
+- If you re-run scripts, generated CSVs in `data/`, `nlp_features/`, and `modeling_eval/` will be refreshed.
