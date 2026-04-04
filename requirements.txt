@@ -4,6 +4,7 @@
 # Data fetching
 yfinance>=0.2.40
 requests>=2.31.0
+lxml>=5.2.0
 
 # Data processing
 pandas>=2.2.0
