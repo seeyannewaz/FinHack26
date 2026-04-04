@@ -1,62 +1,61 @@
+# build_event_table.py
+
 """
 Case 4: Build Event Table
 --------------------------
 Input  : earnings_events.csv
 Output : event_table.csv
 
-Adds three time-window columns needed for leakage-safe feature engineering:
+Adds leakage-safe time-window columns:
 
-  sentiment_window_start  — 7 calendar days before earnings date
-                            (the look-back window for news/sentiment)
-  return_window_start     — first trading day AFTER earnings date
-                            (where the 5-day return begins)
-  return_window_end       — 5 trading days after earnings date
-                            (where the 5-day return ends)
+  sentiment_window_start  — 6 calendar days before earnings_date
+  sentiment_window_end    — earnings_date
+                            Together these form a TRUE 7-day inclusive window.
 
-Run:
-    python build_event_table.py
+  return_window_start     — next business day after earnings_date (approximation)
+  return_window_end       — fifth business day after earnings_date (approximation)
+
+Note:
+The final target should still be computed from ACTUAL trading days in prices_daily.csv,
+not only from these business-day approximations.
 """
 
 import os
 import pandas as pd
-from pandas.tseries.offsets import BDay   # business-day offset
+from pandas.tseries.offsets import BDay
 
-INPUT_FILE  = os.path.join(os.path.dirname(os.path.abspath(__file__)), "earnings_events.csv")
+INPUT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "earnings_events.csv")
 OUTPUT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "event_table.csv")
 
-# ── Constants ──────────────────────────────────────────────────────────────────
+SENTIMENT_LOOKBACK_DAYS = 6   # for a TRUE 7-day inclusive window ending on earnings_date
+FORWARD_RETURN_DAYS = 5       # fifth business day after earnings_date
 
-SENTIMENT_LOOKBACK_DAYS = 7   # calendar days before earnings
-FORWARD_RETURN_DAYS     = 5   # trading days after earnings
-
-
-# ── Helpers ────────────────────────────────────────────────────────────────────
 
 def add_time_windows(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Given a DataFrame with an 'earnings_date' column (YYYY-MM-DD strings),
-    compute and append the three time-window columns.
-    """
     df = df.copy()
     df["earnings_date"] = pd.to_datetime(df["earnings_date"])
 
-    # 7-calendar-day look-back window for sentiment features
+    # TRUE 7-day inclusive sentiment window:
+    # earnings_date-6, ..., earnings_date
     df["sentiment_window_start"] = df["earnings_date"] - pd.Timedelta(days=SENTIMENT_LOOKBACK_DAYS)
+    df["sentiment_window_end"] = df["earnings_date"]
 
-    # Return window: day AFTER earnings → 5 trading days out
-    # BDay(1) steps to the next business day.
+    # Approximate business-day return window
     df["return_window_start"] = df["earnings_date"] + BDay(1)
-    df["return_window_end"]   = df["earnings_date"] + BDay(FORWARD_RETURN_DAYS)
+    df["return_window_end"] = df["earnings_date"] + BDay(FORWARD_RETURN_DAYS)
 
-    # Convert back to clean date strings (no time component)
-    for col in ["sentiment_window_start", "return_window_start",
-                "return_window_end", "earnings_date"]:
+    # Convert back to clean strings
+    for col in [
+        "earnings_date",
+        "sentiment_window_start",
+        "sentiment_window_end",
+        "return_window_start",
+        "return_window_end",
+    ]:
         df[col] = df[col].dt.strftime("%Y-%m-%d")
 
     return df
 
-
-# ── Main ───────────────────────────────────────────────────────────────────────
 
 def main():
     print("=" * 55)
@@ -70,12 +69,16 @@ def main():
     print("\n[Step 2] Adding time-window columns...")
     event_table = add_time_windows(events)
 
-    # Re-order columns for readability
     ordered_cols = [
-        "event_id", "ticker", "company_name",
-        "earnings_date", "earnings_time",
+        "event_id",
+        "ticker",
+        "company_name",
+        "earnings_date",
+        "earnings_time",
         "sentiment_window_start",
-        "return_window_start", "return_window_end",
+        "sentiment_window_end",
+        "return_window_start",
+        "return_window_end",
     ]
     event_table = event_table[ordered_cols]
 
