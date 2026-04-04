@@ -698,7 +698,7 @@ footer{
             </div>
             <div style="background:var(--bg2);border-radius:10px;padding:14px">
               <div style="font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px">AI Keyword Count</div>
-              <div style="font-size:1.4rem;font-weight:800;color:var(--blue)">48</div>
+              <div style="font-size:1.4rem;font-weight:800;color:var(--blue)">50</div>
               <div style="font-size:0.75rem;color:var(--text3);margin-top:2px">Spillover articles</div>
             </div>
             <div style="background:var(--bg2);border-radius:10px;padding:14px">
@@ -774,17 +774,17 @@ footer{
 /* ══════════════════════════════════════════════════════════════════════════════
    DATA
 ══════════════════════════════════════════════════════════════════════════════ */
+// Source: company_sentiment_features.csv — most recent 2026 earnings window per ticker
+// Tier 1 = AI Core sneezers | Tier 2 = Spillover catchers (per stock_universe.csv group_tag)
 const TICKER_DATA = [
-  {sym:'NVDA', sent:'+0.42', tier:1, dir:'up'},
-  {sym:'MSFT', sent:'+0.24', tier:1, dir:'up'},
-  {sym:'GOOGL',sent:'+0.31', tier:1, dir:'up'},
-  {sym:'META', sent:'+0.18', tier:1, dir:'up'},
-  {sym:'AMD',  sent:'-0.14', tier:1, dir:'dn'},
-  {sym:'AMZN', sent:'-0.30', tier:2, dir:'dn'},
-  {sym:'CRM',  sent:'+0.09', tier:2, dir:'up'},
-  {sym:'PLTR', sent:'+0.36', tier:2, dir:'up'},
-  {sym:'ADBE', sent:'+0.11', tier:2, dir:'up'},
-  {sym:'JPM',  sent:'+0.05', tier:2, dir:'up'},
+  {sym:'NVDA', sent:'+0.13', tier:1, dir:'up'},  // NVDA_20260225
+  {sym:'MSFT', sent:'+0.08', tier:1, dir:'up'},  // MSFT_20260128
+  {sym:'GOOGL',sent:'+0.13', tier:1, dir:'up'},  // GOOGL_20260204
+  {sym:'META', sent:'+0.33', tier:1, dir:'up'},  // META_20260128
+  {sym:'AMD',  sent:'+0.04', tier:1, dir:'up'},  // AMD_20260203
+  {sym:'AMZN', sent:'-0.30', tier:2, dir:'dn'},  // AMZN_20260205
+  {sym:'CRM',  sent:'-0.16', tier:2, dir:'dn'},  // CRM_20260225
+  {sym:'PLTR', sent:'+0.43', tier:2, dir:'up'},  // PLTR_20260202
 ];
 
 const FEATURE_DATA = [
@@ -1064,38 +1064,36 @@ const featChart = new Chart(featCtx, {
   const H = 520;
   svg.attr('viewBox', `0 0 ${W} ${H}`);
 
+  // Nodes: 8 stocks from stock_universe.csv
+  // Tier 1 = chipmaker + platform (AI Core sneezers): NVDA, AMD, MSFT, GOOGL, META
+  // Tier 2 = cloud/enterprise_ai targets (catchers): AMZN, CRM, PLTR
+  // Sentiment values from company_sentiment_features.csv (most recent 2026 event)
   const nodes = [
-    // Tier 1
-    {id:'NVDA', tier:1, label:'NVDA', sent:0.42,  fx:W*0.35, fy:H*0.28},
-    {id:'MSFT', tier:1, label:'MSFT', sent:0.24,  fx:W*0.55, fy:H*0.20},
-    {id:'GOOGL',tier:1, label:'GOOGL',sent:0.31,  fx:W*0.65, fy:H*0.40},
-    {id:'META', tier:1, label:'META', sent:0.18,  fx:W*0.50, fy:H*0.55},
-    {id:'AMD',  tier:1, label:'AMD',  sent:-0.14, fx:W*0.28, fy:H*0.50},
-    // Tier 2
-    {id:'AMZN', tier:2, label:'AMZN', sent:-0.30, fx:W*0.12, fy:H*0.18},
-    {id:'CRM',  tier:2, label:'CRM',  sent:0.09,  fx:W*0.82, fy:H*0.20},
-    {id:'PLTR', tier:2, label:'PLTR', sent:0.36,  fx:W*0.88, fy:H*0.60},
-    {id:'ADBE', tier:2, label:'ADBE', sent:0.11,  fx:W*0.15, fy:H*0.72},
-    {id:'JPM',  tier:2, label:'JPM',  sent:0.05,  fx:W*0.48, fy:H*0.82},
+    // Tier 1 — AI Core (inner cluster)
+    {id:'NVDA', tier:1, label:'NVDA', sent:0.13,  fx:W*0.35, fy:H*0.26},
+    {id:'MSFT', tier:1, label:'MSFT', sent:0.08,  fx:W*0.56, fy:H*0.20},
+    {id:'GOOGL',tier:1, label:'GOOGL',sent:0.13,  fx:W*0.66, fy:H*0.42},
+    {id:'META', tier:1, label:'META', sent:0.33,  fx:W*0.48, fy:H*0.60},
+    {id:'AMD',  tier:1, label:'AMD',  sent:0.04,  fx:W*0.22, fy:H*0.50},
+    // Tier 2 — Spillover Targets (outer positions)
+    {id:'AMZN', tier:2, label:'AMZN', sent:-0.30, fx:W*0.10, fy:H*0.16},
+    {id:'CRM',  tier:2, label:'CRM',  sent:-0.16, fx:W*0.87, fy:H*0.20},
+    {id:'PLTR', tier:2, label:'PLTR', sent:0.43,  fx:W*0.83, fy:H*0.72},
   ];
 
-  // Spillover edge weights
+  // Spillover edges: Tier1 → Tier2 only
+  // Weights from relationship_map.csv (nlp_features/relationship_map.csv)
   const links = [
-    {source:'NVDA', target:'AMZN', w:0.85},
-    {source:'NVDA', target:'ADBE', w:0.70},
-    {source:'NVDA', target:'CRM',  w:0.60},
-    {source:'NVDA', target:'PLTR', w:0.55},
-    {source:'MSFT', target:'CRM',  w:0.80},
-    {source:'MSFT', target:'JPM',  w:0.65},
-    {source:'MSFT', target:'AMZN', w:0.72},
-    {source:'GOOGL',target:'AMZN', w:0.78},
-    {source:'GOOGL',target:'ADBE', w:0.50},
-    {source:'GOOGL',target:'PLTR', w:0.45},
-    {source:'META', target:'ADBE', w:0.55},
-    {source:'META', target:'CRM',  w:0.40},
-    {source:'AMD',  target:'AMZN', w:0.60},
-    {source:'AMD',  target:'JPM',  w:0.35},
-    {source:'AMD',  target:'PLTR', w:0.48},
+    {source:'NVDA', target:'AMZN', w:0.70},  // NVDA,AMZN,cloud_peer,0.7
+    {source:'NVDA', target:'CRM',  w:0.60},  // CRM,NVDA,compute_supplier,0.6
+    {source:'NVDA', target:'PLTR', w:0.70},  // PLTR,NVDA,compute_supplier,0.7
+    {source:'MSFT', target:'AMZN', w:0.90},  // MSFT,AMZN,cloud_competitor,0.9
+    {source:'MSFT', target:'CRM',  w:0.70},  // MSFT,CRM,enterprise_ai_peer,0.7
+    {source:'MSFT', target:'PLTR', w:0.60},  // MSFT,PLTR,enterprise_ai_peer,0.6
+    {source:'GOOGL',target:'AMZN', w:0.80},  // GOOGL,AMZN,cloud_competitor,0.8
+    {source:'GOOGL',target:'CRM',  w:0.60},  // GOOGL,CRM,enterprise_ai_peer,0.6
+    {source:'META', target:'AMZN', w:0.60},  // META,AMZN,cloud_peer,0.6
+    {source:'AMD',  target:'AMZN', w:0.60},  // AMD,AMZN,cloud_peer,0.6
   ];
 
   function sentColor(s){ return s > 0.1 ? '#30d158' : s < -0.05 ? '#ff453a' : '#6b7280' }
