@@ -1,0 +1,9 @@
+ticker,company_name,group_tag
+NVDA,NVIDIA Corporation,chipmaker
+AMD,Advanced Micro Devices,chipmaker
+MSFT,Microsoft Corporation,cloud
+AMZN,Amazon.com Inc,cloud
+GOOGL,Alphabet Inc,platform
+META,Meta Platforms Inc,platform
+CRM,Salesforce Inc,enterprise_ai
+PLTR,Palantir Technologies,enterprise_ai
