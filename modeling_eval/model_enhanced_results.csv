@@ -1,2 +1,2 @@
-accuracy,precision,recall,f1,roc_auc,model_name,feature_count,n_train,n_test
-0.5625,0.3333333333333333,0.75,0.46153846153846156,0.7916666666666667,enhanced,39,48,16
+accuracy,precision,recall,f1,roc_auc,model_name,feature_count,n_train,n_test,decision_threshold,selected_strategy,curated_feature_count,validation_threshold
+0.625,0.375,0.75,0.5,0.7916666666666667,enhanced,39,48,16,0.54,full_validation_tuned,8,0.54

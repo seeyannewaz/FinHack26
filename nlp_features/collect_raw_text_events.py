@@ -50,6 +50,38 @@ USER_AGENT = (
 )
 
 
+def infer_source_type(
+    title: str,
+    description: str,
+    source_name: str,
+    url: str,
+    is_direct_company: bool,
+) -> str:
+    text = f"{title} {description} {source_name} {url}".lower()
+
+    if any(token in text for token in ["youtube", "youtu.be", "podcast", "interview video", "webcast"]):
+        return "video_transcript"
+    if any(token in text for token in ["transcript", "earnings call", "conference call"]):
+        return "earnings_transcript"
+    if is_direct_company and any(
+        token in text
+        for token in [
+            "press release",
+            "news release",
+            "investor relations",
+            "globenewswire",
+            "business wire",
+            "prnewswire",
+            "sec filing",
+            "8-k",
+        ]
+    ):
+        return "press_release"
+    if any(token in text for token in ["/article/", "reuters.com", "wsj.com", "ft.com", "bloomberg.com"]):
+        return "article_text"
+    return "news_headline"
+
+
 def strip_html(raw: str) -> str:
     if raw is None:
         return ""
@@ -130,6 +162,15 @@ def row_to_records(manifest_row: pd.Series, items: Iterable[dict], is_direct_com
         relation_type = manifest_row.get("relation_type", "direct") if not is_direct_company else "direct"
         weight = float(manifest_row.get("weight", 1.0)) if not is_direct_company else 1.0
 
+        source_name = item.get("source_name", "")
+        source_type = infer_source_type(
+            title=item.get("title", ""),
+            description=item.get("description", ""),
+            source_name=source_name,
+            url=item.get("link", ""),
+            is_direct_company=is_direct_company,
+        )
+
         records.append(
             {
                 "event_id": manifest_row["event_id"],
@@ -138,7 +179,7 @@ def row_to_records(manifest_row: pd.Series, items: Iterable[dict], is_direct_com
                 "entity_type": manifest_row["entity_type"],
                 "relation_type": relation_type,
                 "weight": weight,
-                "source_type": "news_headline",
+                "source_type": source_type,
                 "publish_date": pub_ts.strftime("%Y-%m-%d") if pub_ts is not None else "",
                 "title": item.get("title", ""),
                 "text": text,
@@ -146,7 +187,7 @@ def row_to_records(manifest_row: pd.Series, items: Iterable[dict], is_direct_com
                 "is_direct_company": int(is_direct_company),
                 "is_spillover": int(not is_direct_company),
                 "window_ok": True,
-                "notes": f"google_news_rss|source={item.get('source_name','')}|query_target={min_docs_target}",
+                "notes": f"google_news_rss|source={source_name}|query_target={min_docs_target}",
             }
         )
 

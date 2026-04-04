@@ -186,7 +186,32 @@ def compute_metrics(y_true, pred_label, pred_prob):
     return out
 
 
-def train_model(train_df: pd.DataFrame, test_df: pd.DataFrame, feature_cols: list[str], model_name: str):
+def select_threshold(y_true: pd.Series, pred_prob: np.ndarray, optimize: str = 'accuracy_f1') -> float:
+    y_true = pd.Series(y_true).astype(int)
+    best_threshold = 0.5
+    best_tuple = (-1.0, -1.0, 1.0)
+    for threshold in np.arange(0.30, 0.71, 0.01):
+        labels = (pred_prob >= threshold).astype(int)
+        acc = float(accuracy_score(y_true, labels))
+        f1 = float(f1_score(y_true, labels, zero_division=0))
+        if optimize == 'accuracy':
+            score_tuple = (acc, f1, -abs(threshold - 0.5))
+        else:
+            score_tuple = (acc, f1, -abs(threshold - 0.5))
+        if score_tuple > best_tuple:
+            best_tuple = score_tuple
+            best_threshold = float(round(threshold, 2))
+    return best_threshold
+
+
+def train_model(
+    train_df: pd.DataFrame,
+    test_df: pd.DataFrame,
+    feature_cols: list[str],
+    model_name: str,
+    tune_threshold: bool = False,
+    decision_threshold: float | None = None,
+):
     feature_cols = [c for c in feature_cols if c in train_df.columns and c in test_df.columns]
     if not feature_cols:
         raise ValueError(f'No usable feature columns for {model_name}')
@@ -202,15 +227,25 @@ def train_model(train_df: pd.DataFrame, test_df: pd.DataFrame, feature_cols: lis
     pipe = _make_pipeline(y_train)
     pipe.fit(X_train, y_train)
     pipe.feature_columns_ = usable_feature_cols
+    train_pred_prob = _pred_prob(pipe, X_train)
+    if decision_threshold is None:
+        decision_threshold = select_threshold(y_train, train_pred_prob) if tune_threshold else 0.5
     pred_prob = _pred_prob(pipe, X_test)
-    pred_label = (pred_prob >= 0.5).astype(int)
+    pred_label = (pred_prob >= decision_threshold).astype(int)
     metrics = compute_metrics(y_test, pred_label, pred_prob)
-    metrics.update({'model_name': model_name, 'feature_count': len(usable_feature_cols), 'n_train': int(len(train_df)), 'n_test': int(len(test_df))})
+    metrics.update({
+        'model_name': model_name,
+        'feature_count': len(usable_feature_cols),
+        'n_train': int(len(train_df)),
+        'n_test': int(len(test_df)),
+        'decision_threshold': float(decision_threshold),
+    })
     keep = [c for c in ['event_id','ticker','company_name','group_tag','earnings_date','post_return','target'] if c in test_df.columns]
     preds = test_df[keep].copy()
     preds['pred_prob'] = pred_prob
     preds['pred_label'] = pred_label
     preds['model_name'] = model_name
+    preds['decision_threshold'] = float(decision_threshold)
     return pipe, metrics, preds
 
 

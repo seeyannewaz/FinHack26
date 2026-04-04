@@ -8,11 +8,11 @@
 ## Models evaluated
 - **baseline**: accuracy=0.500, precision=0.300, recall=0.750, f1=0.429, roc_auc=0.667
 - **baseline_plus_company**: accuracy=0.438, precision=0.222, recall=0.500, f1=0.308, roc_auc=0.688
-- **enhanced**: accuracy=0.562, precision=0.333, recall=0.750, f1=0.462, roc_auc=0.792
+- **enhanced**: accuracy=0.625, precision=0.375, recall=0.750, f1=0.500, roc_auc=0.792
 
 ## Main finding
-- Best test-set model by F1/accuracy was **enhanced** with accuracy=0.562 and F1=0.462.
-- Enhanced vs baseline delta: accuracy=+0.062, F1=+0.033, roc_auc=+0.125.
+- Best test-set model by F1/accuracy was **enhanced** with accuracy=0.625 and F1=0.500.
+- Enhanced vs baseline delta: accuracy=+0.125, F1=+0.071, roc_auc=+0.125.
 
 ## Top features
 - sector_ret_pre_5d: +1.1962
@@ -26,7 +26,7 @@
 
 ## Example events
 - MSFT on 2025-10-29: actual=0, baseline_prob=0.694, enhanced_prob=0.244.
-- META on 2026-01-28: actual=0, baseline_prob=0.665, enhanced_prob=0.477.
+- META on 2025-10-29: actual=0, baseline_prob=0.724, enhanced_prob=0.526.
 
 ## Caveats
 - This is a small hackathon dataset, so metrics can move with small sample changes.

@@ -1,6 +1,6 @@
 metric,value
-total_rows,1228
-window_ok_rows,1228
+total_rows,1229
+window_ok_rows,1229
 window_violation_rows,0
 missing_event_rows,0
 publish_date_missing_rows,0

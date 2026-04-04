@@ -36,12 +36,19 @@ def build_features(df: pd.DataFrame, events: pd.DataFrame) -> pd.DataFrame:
                 "company_uncertainty_count": 0,
                 "company_source_count": 0,
                 "company_avg_confidence": 0.0,
+                "transcript_sent_mean": 0.0,
+                "transcript_ai_keyword_count": 0,
+                "press_release_sent_mean": 0.0,
+                "video_transcript_sent_mean": 0.0,
             })
             continue
 
         last3 = subset[subset["publish_date"] >= (end_date - pd.Timedelta(days=2))]
         if last3.empty:
             last3 = subset
+        transcript_subset = subset[subset["source_bucket"] == "transcript"]
+        press_subset = subset[subset["source_bucket"] == "press_release"]
+        video_subset = subset[subset["source_bucket"] == "video"]
 
         rows.append({
             "event_id": event_id,
@@ -57,6 +64,10 @@ def build_features(df: pd.DataFrame, events: pd.DataFrame) -> pd.DataFrame:
             "company_uncertainty_count": int(subset["uncertainty_word_count"].sum()),
             "company_source_count": int(subset["source_type"].nunique()),
             "company_avg_confidence": round(float(subset["sentiment_confidence"].mean()), 6),
+            "transcript_sent_mean": round(float(transcript_subset["sentiment_score"].mean() if len(transcript_subset) else 0.0), 6),
+            "transcript_ai_keyword_count": int(transcript_subset["ai_keyword_count"].sum()) if len(transcript_subset) else 0,
+            "press_release_sent_mean": round(float(press_subset["sentiment_score"].mean() if len(press_subset) else 0.0), 6),
+            "video_transcript_sent_mean": round(float(video_subset["sentiment_score"].mean() if len(video_subset) else 0.0), 6),
         })
 
     return pd.DataFrame(rows).sort_values("event_id").reset_index(drop=True)

@@ -1,7 +1,7 @@
 import pandas as pd
 from modeling_common import MODEL_DIR
 
-files = [MODEL_DIR / 'model_baseline_results.csv', MODEL_DIR / 'model_enhanced_results.csv', MODEL_DIR / 'ablation_results.csv']
+files = [MODEL_DIR / 'ablation_results.csv', MODEL_DIR / 'model_baseline_results.csv', MODEL_DIR / 'model_enhanced_results.csv']
 OUTPUT_FILE = MODEL_DIR / 'model_comparison.csv'
 
 def main() -> None:

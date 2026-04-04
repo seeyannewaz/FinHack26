@@ -1,2 +1,2 @@
-accuracy,precision,recall,f1,roc_auc,model_name,feature_count,n_train,n_test
-0.5,0.3,0.75,0.42857142857142855,0.6666666666666666,baseline,6,48,16
+accuracy,precision,recall,f1,roc_auc,model_name,feature_count,n_train,n_test,decision_threshold
+0.5,0.3,0.75,0.42857142857142855,0.6666666666666666,baseline,6,48,16,0.5

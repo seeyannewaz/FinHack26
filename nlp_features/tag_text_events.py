@@ -8,9 +8,37 @@ INPUT_FILE = NLP_FEATURES_DIR / "clean_text_events.csv"
 OUTPUT_FILE = NLP_FEATURES_DIR / "tagged_text_events.csv"
 
 
+def infer_source_bucket(row: pd.Series) -> str:
+    source_type = str(row.get("source_type", "")).lower().strip()
+    if "video" in source_type:
+        return "video"
+    if "transcript" in source_type:
+        return "transcript"
+    if "press" in source_type:
+        return "press_release"
+    if "article" in source_type:
+        return "article"
+
+    text = " ".join(
+        [
+            str(row.get("title", "")),
+            str(row.get("url", "")),
+            str(row.get("notes", "")),
+        ]
+    ).lower()
+    if any(token in text for token in ["youtube", "youtu.be", "podcast", "webcast"]):
+        return "video"
+    if any(token in text for token in ["transcript", "earnings call", "conference call"]):
+        return "transcript"
+    if any(token in text for token in ["press release", "news release", "investor relations", "globenewswire", "prnewswire", "business wire"]):
+        return "press_release"
+    if any(token in text for token in ["/article/", "reuters.com", "wsj.com", "ft.com", "bloomberg.com"]):
+        return "article"
+    return "headline"
+
+
 def classify_row(row: pd.Series) -> tuple[str, str]:
     entity_type = str(row.get("entity_type", "")).lower().strip()
-    source_type = str(row.get("source_type", "")).lower().strip()
     direct = int(row.get("is_direct_company", 0)) == 1
 
     if direct or entity_type == "company_direct":
@@ -24,18 +52,7 @@ def classify_row(row: pd.Series) -> tuple[str, str]:
     else:
         category = "spillover_other"
 
-    if "headline" in source_type:
-        bucket = "headline"
-    elif "article" in source_type:
-        bucket = "article"
-    elif "transcript" in source_type:
-        bucket = "transcript"
-    elif "press" in source_type:
-        bucket = "press_release"
-    elif "video" in source_type:
-        bucket = "video"
-    else:
-        bucket = "other"
+    bucket = infer_source_bucket(row)
 
     return category, bucket
 
