@@ -80,7 +80,7 @@ main{padding-top:92px}section{padding:90px 0}.container{max-width:1200px;margin:
 .case-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}.headlines-wrap{padding:24px}.hl-section-label{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}.headline-item{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px solid var(--border)}.headline-item:last-child{border-bottom:none}.hl-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hl-title{font-size:.83rem;color:var(--text);line-height:1.4;margin-top:2px}.hl-meta{font-size:.74rem;color:var(--text3)}.pill{padding:2px 9px;border-radius:20px;font-size:.7rem;font-weight:700;flex-shrink:0}.pill-pos{background:rgba(48,209,88,.15);color:var(--green)}.pill-neg{background:rgba(255,69,58,.15);color:var(--red)}.pill-neu{background:rgba(255,255,255,.07);color:var(--text2)}.pill-spill{background:rgba(191,90,242,.15);color:var(--purple)}.score-bar-wrap{display:flex;align-items:center;gap:8px;margin-top:4px}.score-bar-bg{flex:1;height:3px;background:var(--bg3);border-radius:2px;overflow:hidden}.score-bar-fill{height:100%;border-radius:2px;transition:width .6s ease}.score-val{font-size:.72rem;font-weight:600;width:40px;text-align:right;color:var(--text2)}.empty-state{padding:16px;border:1px dashed var(--border);border-radius:12px;color:var(--text3);font-size:.82rem}
 .velocity-wrap{padding:24px}.velocity-title{font-size:.9rem;font-weight:700;margin-bottom:16px}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini-card{background:var(--bg2);border-radius:10px;padding:14px}.mini-label{font-size:.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}.mini-val{font-size:1.4rem;font-weight:800}.mini-sub{font-size:.75rem;color:var(--text3);margin-top:2px}
 .why-card{background:linear-gradient(135deg,rgba(0,113,227,.06) 0%,rgba(191,90,242,.06) 100%);border-color:rgba(0,113,227,.25)}.why-card ul{margin:8px 0 0 18px;color:var(--text2);font-size:.84rem;line-height:1.7}
-#features{background:var(--bg)}.feat-layout{display:grid;grid-template-columns:3fr 2fr;gap:32px;align-items:start}.feat-chart-wrap{padding:28px 28px 20px 28px}.feat-legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}.feat-leg-item{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--text2)}.feat-leg-dot{width:8px;height:8px;border-radius:50%}.feat-explainer{padding:28px;display:flex;flex-direction:column;gap:12px}.feat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;transition:border-color .2s}.feat-card:hover{border-color:var(--border-strong)}.feat-card-name{font-size:.75rem;font-family:'SF Mono',monospace;color:var(--blue);margin-bottom:6px;font-weight:600}.feat-card-desc{font-size:.8rem;color:var(--text2);line-height:1.5}
+#features{background:var(--bg)}.feat-layout{display:grid;grid-template-columns:3fr 2fr;gap:32px;align-items:start}.feat-chart-wrap{padding:28px 28px 20px 28px;min-height:460px}#featChart{display:block;width:100%!important;height:380px!important}.feat-legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}.feat-leg-item{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--text2)}.feat-leg-dot{width:8px;height:8px;border-radius:50%}.feat-explainer{padding:28px;display:flex;flex-direction:column;gap:12px}.feat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;transition:border-color .2s}.feat-card:hover{border-color:var(--border-strong)}.feat-card-name{font-size:.75rem;font-family:'SF Mono',monospace;color:var(--blue);margin-bottom:6px;font-weight:600}.feat-card-desc{font-size:.8rem;color:var(--text2);line-height:1.5}
 footer{padding:40px;text-align:center;border-top:1px solid var(--border);color:var(--text3);font-size:.78rem}.fade-up{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}.fade-up.visible{opacity:1;transform:translateY(0)}
 .tooltip-custom{position:fixed;z-index:9999;pointer-events:none;background:rgba(10,10,15,.96);backdrop-filter:blur(20px);border:1px solid var(--border-strong);border-radius:10px;padding:12px 16px;font-size:.8rem;color:var(--text);max-width:240px;line-height:1.5;opacity:0;transition:opacity .15s ease;box-shadow:0 8px 32px rgba(0,0,0,.6)}.tooltip-custom.show{opacity:1}
 @media(max-width:1000px){.hero-kpis,.summary-grid{grid-template-columns:repeat(2,1fr)}.model-grid,.case-layout,.feat-layout{grid-template-columns:1fr}.charts-grid{grid-template-columns:1fr}}
@@ -131,10 +131,6 @@ footer{padding:40px;text-align:center;border-top:1px solid var(--border);color:v
           <thead><tr><th>Model</th><th>Accuracy</th><th>F1</th><th>ROC-AUC</th></tr></thead>
           <tbody id="modelTableBody"></tbody>
         </table>
-        <div style="padding:20px 20px 16px;border-top:1px solid var(--border)">
-          <div style="font-size:.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;font-weight:600">ROC-AUC comparison</div>
-          <div style="display:flex;flex-direction:column;gap:10px" id="aucBarList"></div>
-        </div>
       </div>
     </div>
     <div class="fade-up">
@@ -229,11 +225,7 @@ footer{padding:40px;text-align:center;border-top:1px solid var(--border);color:v
       </div>
       <div class="glass feat-explainer">
         <div style="font-size:.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:12px">Feature glossary</div>
-        <div class="feat-card"><div class="feat-card-name">sector_ret_pre_5d</div><div class="feat-card-desc">5-day return of the sector ETF before earnings. Captures how much the whole sector was already moving into the event.</div></div>
-        <div class="feat-card"><div class="feat-card-name">spillover_ai_keyword_count</div><div class="feat-card-desc">How much AI narrative density existed in spillover articles. This approximates how strongly the broader AI ecosystem was dominating the conversation.</div></div>
-        <div class="feat-card"><div class="feat-card-name">company_sent_last3d_mean</div><div class="feat-card-desc">Average direct-company sentiment in the final 3 days before earnings — often the most actionable local signal.</div></div>
-        <div class="feat-card"><div class="feat-card-name">spillover_avg_confidence</div><div class="feat-card-desc">Confidence-weighted measure of spillover sentiment. High values mean the broader AI narrative was not just strong, but consistent.</div></div>
-        <div class="feat-card"><div class="feat-card-name">signal_conflict_flag</div><div class="feat-card-desc">A binary flag indicating company and spillover sentiment disagree sharply — often where the enhanced model changes the baseline call.</div></div>
+        <div id="featGlossary"></div>
       </div>
     </div>
   </div>
@@ -417,9 +409,9 @@ function modelRgba(name) {
 
 function featureCategory(name) {
   if (name.startsWith('event_')) return 'event';
+  if (name.includes('conflict') || name.includes('gap') || name.includes('hype')) return 'conflict';
   if (name.includes('spillover') || name.startsWith('peer_') || name.startsWith('reg_')) return 'spillover';
   if (name.includes('company_')) return 'company';
-  if (name.includes('conflict') || name.includes('gap') || name.includes('hype')) return 'conflict';
   return 'price';
 }
 
@@ -648,18 +640,6 @@ function renderModelSection() {
     </tr>
   `).join('');
 
-  document.getElementById('aucBarList').innerHTML = rows.map((row, idx) => `
-    <div>
-      <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:4px">
-        <span style="color:var(--text2)">${modelLabel(row.model_name)}</span>
-        <span style="color:${Math.abs(row.roc_auc - bestAuc) < 1e-9 ? 'var(--green)' : 'var(--text2)'};font-weight:${Math.abs(row.roc_auc - bestAuc) < 1e-9 ? '700' : '500'}">${formatProb(row.roc_auc)}</span>
-      </div>
-      <div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden">
-        <div class="auc-bar" data-w="${(row.roc_auc * 100).toFixed(1)}" style="width:0%;height:100%;background:${modelCssColor(row.model_name)};border-radius:3px;transition:width 1.2s ease ${0.3 + idx * 0.2}s"></div>
-      </div>
-    </div>
-  `).join('');
-
   if (modelChart) modelChart.destroy();
   modelChart = new Chart(document.getElementById('modelChart').getContext('2d'), {
     type: 'bar',
@@ -713,7 +693,6 @@ function renderModelSection() {
     }
   });
 
-  animateAucBars();
 }
 
 function animateAucBars() {
@@ -797,6 +776,20 @@ function initVelocityChart() {
 
 function renderFeatureChart() {
   const featSorted = [...state.featureData].reverse();
+  const glossary = document.getElementById('featGlossary');
+
+  if (glossary) {
+    glossary.innerHTML = state.featureData.slice(0, 6).map(feature => {
+      const color = CAT_COLORS[feature.cat] || CAT_COLORS.price;
+      return `
+        <div class="feat-card">
+          <div class="feat-card-name" style="color:${color}">${escapeHtml(feature.name)}</div>
+          <div class="feat-card-desc">${escapeHtml(featureDescription(feature.name))}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
   if (featChart) featChart.destroy();
   featChart = new Chart(document.getElementById('featChart').getContext('2d'), {
     type: 'bar',
@@ -812,24 +805,30 @@ function renderFeatureChart() {
     options: {
       indexAxis: 'y',
       responsive: true,
-      maintainAspectRatio: false,
+      maintainAspectRatio: true,
       plugins: {
         legend: {display: false},
         tooltip: {
-          enabled: false,
-          external: ctx => {
-            const tt = ctx.tooltip;
-            if (tt.opacity === 0) {
-              tooltip.classList.remove('show');
-              return;
+          enabled: true,
+          backgroundColor: 'rgba(22,22,31,0.96)',
+          borderColor: 'rgba(255,255,255,0.1)',
+          borderWidth: 1,
+          padding: 10,
+          titleColor: '#f5f5f7',
+          bodyColor: '#a1a1aa',
+          displayColors: false,
+          callbacks: {
+            title: items => {
+              const feature = featSorted[items[0].dataIndex];
+              return feature.name;
+            },
+            label: ctx => {
+              const feature = featSorted[ctx.dataIndex];
+              return [
+                featureDescription(feature.name),
+                `Coefficient: ${feature.val.toFixed(3)}`
+              ];
             }
-            const feature = featSorted[tt.dataPoints[0].dataIndex];
-            const color = CAT_COLORS[feature.cat] || CAT_COLORS.price;
-            tooltip.innerHTML = `<strong style="color:${color}">${escapeHtml(feature.name)}</strong><br>${escapeHtml(featureDescription(feature.name))}<br><span style="color:#71717a;font-size:.72rem">Coefficient: ${feature.val.toFixed(3)}</span>`;
-            const pos = ctx.chart.canvas.getBoundingClientRect();
-            tooltip.style.left = `${pos.left + window.scrollX + tt.caretX + 16}px`;
-            tooltip.style.top = `${pos.top + window.scrollY + tt.caretY - 20}px`;
-            tooltip.classList.add('show');
           }
         }
       },
