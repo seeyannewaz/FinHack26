@@ -1,0 +1,5 @@
+entity_name,entity_type,query_hint,weight
+AI regulation,regulation,AI regulation OR antitrust OR AI safety OR AI law OR export controls,0.8
+AI export controls,regulation,AI export controls OR chip restrictions OR semiconductor restrictions,0.9
+Generative AI product launches,event,generative AI launch OR model release OR AI partnership OR data center capex,0.7
+AI infrastructure demand,event,AI infrastructure demand OR GPU demand OR data center spending,0.7

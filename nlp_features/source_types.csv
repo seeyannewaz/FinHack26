@@ -1,0 +1,6 @@
+source_type,priority,use_for_direct,use_for_spillover,required_fields,notes
+news_headline,1,1,1,"publish_date,title,text,url,entity_name,entity_type",Fastest scalable source for all events. Use title + snippet as text when full article not available.
+article_text,2,1,1,"publish_date,title,text,url,entity_name,entity_type",Use when full text is easily accessible; otherwise keep headline/snippet.
+earnings_transcript,3,1,0,"publish_date,title,text,url,entity_name,entity_type",Use for selected anchor events if available within allowed window.
+press_release,4,1,0,"publish_date,title,text,url,entity_name,entity_type",Good fallback when transcript is unavailable.
+video_transcript,5,1,1,"publish_date,title,text,url,entity_name,entity_type",Optional only if easy to obtain; not required for MVP.

@@ -1,0 +1,609 @@
+event_id,ticker,entity_name,entity_type,date_start,date_end,query,min_docs_target,docs_collected,status
+AMD_20240430,AMD,Advanced Micro Devices,company_direct,2024-04-24,2024-04-30,"(""AMD"" OR ""Advanced Micro Devices"") earnings AI",3,3,ok
+AMD_20240430,AMD,AI infrastructure demand,event_spillover,2024-04-24,2024-04-30,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+AMD_20240430,AMD,Generative AI product launches,event_spillover,2024-04-24,2024-04-30,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+AMD_20240430,AMD,AMZN,peer_spillover,2024-04-24,2024-04-30,"""AMZN"" AI",2,2,ok
+AMD_20240430,AMD,GOOGL,peer_spillover,2024-04-24,2024-04-30,"""GOOGL"" AI",2,2,ok
+AMD_20240430,AMD,MSFT,peer_spillover,2024-04-24,2024-04-30,"""MSFT"" AI",2,2,ok
+AMD_20240430,AMD,NVDA,peer_spillover,2024-04-24,2024-04-30,"""NVDA"" AI",2,2,ok
+AMD_20240430,AMD,AI export controls,regulation_spillover,2024-04-24,2024-04-30,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+AMD_20240430,AMD,AI regulation,regulation_spillover,2024-04-24,2024-04-30,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+AMD_20240730,AMD,Advanced Micro Devices,company_direct,2024-07-24,2024-07-30,"(""AMD"" OR ""Advanced Micro Devices"") earnings AI",3,3,ok
+AMD_20240730,AMD,AI infrastructure demand,event_spillover,2024-07-24,2024-07-30,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+AMD_20240730,AMD,Generative AI product launches,event_spillover,2024-07-24,2024-07-30,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+AMD_20240730,AMD,AMZN,peer_spillover,2024-07-24,2024-07-30,"""AMZN"" AI",2,2,ok
+AMD_20240730,AMD,GOOGL,peer_spillover,2024-07-24,2024-07-30,"""GOOGL"" AI",2,2,ok
+AMD_20240730,AMD,MSFT,peer_spillover,2024-07-24,2024-07-30,"""MSFT"" AI",2,2,ok
+AMD_20240730,AMD,NVDA,peer_spillover,2024-07-24,2024-07-30,"""NVDA"" AI",2,2,ok
+AMD_20240730,AMD,AI export controls,regulation_spillover,2024-07-24,2024-07-30,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+AMD_20240730,AMD,AI regulation,regulation_spillover,2024-07-24,2024-07-30,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+AMD_20241029,AMD,Advanced Micro Devices,company_direct,2024-10-23,2024-10-29,"(""AMD"" OR ""Advanced Micro Devices"") earnings AI",3,3,ok
+AMD_20241029,AMD,AI infrastructure demand,event_spillover,2024-10-23,2024-10-29,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+AMD_20241029,AMD,Generative AI product launches,event_spillover,2024-10-23,2024-10-29,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+AMD_20241029,AMD,AMZN,peer_spillover,2024-10-23,2024-10-29,"""AMZN"" AI",2,2,ok
+AMD_20241029,AMD,GOOGL,peer_spillover,2024-10-23,2024-10-29,"""GOOGL"" AI",2,2,ok
+AMD_20241029,AMD,MSFT,peer_spillover,2024-10-23,2024-10-29,"""MSFT"" AI",2,2,ok
+AMD_20241029,AMD,NVDA,peer_spillover,2024-10-23,2024-10-29,"""NVDA"" AI",2,2,ok
+AMD_20241029,AMD,AI export controls,regulation_spillover,2024-10-23,2024-10-29,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+AMD_20241029,AMD,AI regulation,regulation_spillover,2024-10-23,2024-10-29,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+AMD_20250204,AMD,Advanced Micro Devices,company_direct,2025-01-29,2025-02-04,"(""AMD"" OR ""Advanced Micro Devices"") earnings AI",3,3,ok
+AMD_20250204,AMD,AI infrastructure demand,event_spillover,2025-01-29,2025-02-04,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+AMD_20250204,AMD,Generative AI product launches,event_spillover,2025-01-29,2025-02-04,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+AMD_20250204,AMD,AMZN,peer_spillover,2025-01-29,2025-02-04,"""AMZN"" AI",2,2,ok
+AMD_20250204,AMD,GOOGL,peer_spillover,2025-01-29,2025-02-04,"""GOOGL"" AI",2,2,ok
+AMD_20250204,AMD,MSFT,peer_spillover,2025-01-29,2025-02-04,"""MSFT"" AI",2,2,ok
+AMD_20250204,AMD,NVDA,peer_spillover,2025-01-29,2025-02-04,"""NVDA"" AI",2,2,ok
+AMD_20250204,AMD,AI export controls,regulation_spillover,2025-01-29,2025-02-04,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+AMD_20250204,AMD,AI regulation,regulation_spillover,2025-01-29,2025-02-04,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+AMD_20250506,AMD,Advanced Micro Devices,company_direct,2025-04-30,2025-05-06,"(""AMD"" OR ""Advanced Micro Devices"") earnings AI",3,3,ok
+AMD_20250506,AMD,AI infrastructure demand,event_spillover,2025-04-30,2025-05-06,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+AMD_20250506,AMD,Generative AI product launches,event_spillover,2025-04-30,2025-05-06,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+AMD_20250506,AMD,AMZN,peer_spillover,2025-04-30,2025-05-06,"""AMZN"" AI",2,2,ok
+AMD_20250506,AMD,GOOGL,peer_spillover,2025-04-30,2025-05-06,"""GOOGL"" AI",2,2,ok
+AMD_20250506,AMD,MSFT,peer_spillover,2025-04-30,2025-05-06,"""MSFT"" AI",2,2,ok
+AMD_20250506,AMD,NVDA,peer_spillover,2025-04-30,2025-05-06,"""NVDA"" AI",2,2,ok
+AMD_20250506,AMD,AI export controls,regulation_spillover,2025-04-30,2025-05-06,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+AMD_20250506,AMD,AI regulation,regulation_spillover,2025-04-30,2025-05-06,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+AMD_20250805,AMD,Advanced Micro Devices,company_direct,2025-07-30,2025-08-05,"(""AMD"" OR ""Advanced Micro Devices"") earnings AI",3,3,ok
+AMD_20250805,AMD,AI infrastructure demand,event_spillover,2025-07-30,2025-08-05,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+AMD_20250805,AMD,Generative AI product launches,event_spillover,2025-07-30,2025-08-05,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+AMD_20250805,AMD,AMZN,peer_spillover,2025-07-30,2025-08-05,"""AMZN"" AI",2,2,ok
+AMD_20250805,AMD,GOOGL,peer_spillover,2025-07-30,2025-08-05,"""GOOGL"" AI",2,2,ok
+AMD_20250805,AMD,MSFT,peer_spillover,2025-07-30,2025-08-05,"""MSFT"" AI",2,2,ok
+AMD_20250805,AMD,NVDA,peer_spillover,2025-07-30,2025-08-05,"""NVDA"" AI",2,2,ok
+AMD_20250805,AMD,AI export controls,regulation_spillover,2025-07-30,2025-08-05,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+AMD_20250805,AMD,AI regulation,regulation_spillover,2025-07-30,2025-08-05,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+AMD_20251104,AMD,Advanced Micro Devices,company_direct,2025-10-29,2025-11-04,"(""AMD"" OR ""Advanced Micro Devices"") earnings AI",3,3,ok
+AMD_20251104,AMD,AI infrastructure demand,event_spillover,2025-10-29,2025-11-04,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+AMD_20251104,AMD,Generative AI product launches,event_spillover,2025-10-29,2025-11-04,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+AMD_20251104,AMD,AMZN,peer_spillover,2025-10-29,2025-11-04,"""AMZN"" AI",2,2,ok
+AMD_20251104,AMD,GOOGL,peer_spillover,2025-10-29,2025-11-04,"""GOOGL"" AI",2,2,ok
+AMD_20251104,AMD,MSFT,peer_spillover,2025-10-29,2025-11-04,"""MSFT"" AI",2,2,ok
+AMD_20251104,AMD,NVDA,peer_spillover,2025-10-29,2025-11-04,"""NVDA"" AI",2,2,ok
+AMD_20251104,AMD,AI export controls,regulation_spillover,2025-10-29,2025-11-04,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+AMD_20251104,AMD,AI regulation,regulation_spillover,2025-10-29,2025-11-04,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+AMD_20260203,AMD,Advanced Micro Devices,company_direct,2026-01-28,2026-02-03,"(""AMD"" OR ""Advanced Micro Devices"") earnings AI",3,3,ok
+AMD_20260203,AMD,AI infrastructure demand,event_spillover,2026-01-28,2026-02-03,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+AMD_20260203,AMD,Generative AI product launches,event_spillover,2026-01-28,2026-02-03,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+AMD_20260203,AMD,AMZN,peer_spillover,2026-01-28,2026-02-03,"""AMZN"" AI",2,2,ok
+AMD_20260203,AMD,GOOGL,peer_spillover,2026-01-28,2026-02-03,"""GOOGL"" AI",2,2,ok
+AMD_20260203,AMD,MSFT,peer_spillover,2026-01-28,2026-02-03,"""MSFT"" AI",2,2,ok
+AMD_20260203,AMD,NVDA,peer_spillover,2026-01-28,2026-02-03,"""NVDA"" AI",2,2,ok
+AMD_20260203,AMD,AI export controls,regulation_spillover,2026-01-28,2026-02-03,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+AMD_20260203,AMD,AI regulation,regulation_spillover,2026-01-28,2026-02-03,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+AMZN_20240430,AMZN,Amazon.com Inc,company_direct,2024-04-24,2024-04-30,"(""AMZN"" OR ""Amazon"" OR ""Amazon.com"") earnings AI",3,3,ok
+AMZN_20240430,AMZN,AI infrastructure demand,event_spillover,2024-04-24,2024-04-30,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+AMZN_20240430,AMZN,Generative AI product launches,event_spillover,2024-04-24,2024-04-30,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+AMZN_20240430,AMZN,CRM,peer_spillover,2024-04-24,2024-04-30,"""CRM"" AI",2,2,ok
+AMZN_20240430,AMZN,GOOGL,peer_spillover,2024-04-24,2024-04-30,"""GOOGL"" AI",2,2,ok
+AMZN_20240430,AMZN,MSFT,peer_spillover,2024-04-24,2024-04-30,"""MSFT"" AI",2,2,ok
+AMZN_20240430,AMZN,NVDA,peer_spillover,2024-04-24,2024-04-30,"""NVDA"" AI",2,2,ok
+AMZN_20240430,AMZN,PLTR,peer_spillover,2024-04-24,2024-04-30,"""PLTR"" AI",2,2,ok
+AMZN_20240430,AMZN,AI export controls,regulation_spillover,2024-04-24,2024-04-30,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+AMZN_20240430,AMZN,AI regulation,regulation_spillover,2024-04-24,2024-04-30,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+AMZN_20240801,AMZN,Amazon.com Inc,company_direct,2024-07-26,2024-08-01,"(""AMZN"" OR ""Amazon"" OR ""Amazon.com"") earnings AI",3,3,ok
+AMZN_20240801,AMZN,AI infrastructure demand,event_spillover,2024-07-26,2024-08-01,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+AMZN_20240801,AMZN,Generative AI product launches,event_spillover,2024-07-26,2024-08-01,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+AMZN_20240801,AMZN,CRM,peer_spillover,2024-07-26,2024-08-01,"""CRM"" AI",2,2,ok
+AMZN_20240801,AMZN,GOOGL,peer_spillover,2024-07-26,2024-08-01,"""GOOGL"" AI",2,2,ok
+AMZN_20240801,AMZN,MSFT,peer_spillover,2024-07-26,2024-08-01,"""MSFT"" AI",2,2,ok
+AMZN_20240801,AMZN,NVDA,peer_spillover,2024-07-26,2024-08-01,"""NVDA"" AI",2,2,ok
+AMZN_20240801,AMZN,PLTR,peer_spillover,2024-07-26,2024-08-01,"""PLTR"" AI",2,2,ok
+AMZN_20240801,AMZN,AI export controls,regulation_spillover,2024-07-26,2024-08-01,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+AMZN_20240801,AMZN,AI regulation,regulation_spillover,2024-07-26,2024-08-01,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+AMZN_20241031,AMZN,Amazon.com Inc,company_direct,2024-10-25,2024-10-31,"(""AMZN"" OR ""Amazon"" OR ""Amazon.com"") earnings AI",3,3,ok
+AMZN_20241031,AMZN,AI infrastructure demand,event_spillover,2024-10-25,2024-10-31,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+AMZN_20241031,AMZN,Generative AI product launches,event_spillover,2024-10-25,2024-10-31,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+AMZN_20241031,AMZN,CRM,peer_spillover,2024-10-25,2024-10-31,"""CRM"" AI",2,2,ok
+AMZN_20241031,AMZN,GOOGL,peer_spillover,2024-10-25,2024-10-31,"""GOOGL"" AI",2,2,ok
+AMZN_20241031,AMZN,MSFT,peer_spillover,2024-10-25,2024-10-31,"""MSFT"" AI",2,2,ok
+AMZN_20241031,AMZN,NVDA,peer_spillover,2024-10-25,2024-10-31,"""NVDA"" AI",2,2,ok
+AMZN_20241031,AMZN,PLTR,peer_spillover,2024-10-25,2024-10-31,"""PLTR"" AI",2,2,ok
+AMZN_20241031,AMZN,AI export controls,regulation_spillover,2024-10-25,2024-10-31,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+AMZN_20241031,AMZN,AI regulation,regulation_spillover,2024-10-25,2024-10-31,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+AMZN_20250206,AMZN,Amazon.com Inc,company_direct,2025-01-31,2025-02-06,"(""AMZN"" OR ""Amazon"" OR ""Amazon.com"") earnings AI",3,3,ok
+AMZN_20250206,AMZN,AI infrastructure demand,event_spillover,2025-01-31,2025-02-06,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+AMZN_20250206,AMZN,Generative AI product launches,event_spillover,2025-01-31,2025-02-06,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+AMZN_20250206,AMZN,CRM,peer_spillover,2025-01-31,2025-02-06,"""CRM"" AI",2,2,ok
+AMZN_20250206,AMZN,GOOGL,peer_spillover,2025-01-31,2025-02-06,"""GOOGL"" AI",2,2,ok
+AMZN_20250206,AMZN,MSFT,peer_spillover,2025-01-31,2025-02-06,"""MSFT"" AI",2,2,ok
+AMZN_20250206,AMZN,NVDA,peer_spillover,2025-01-31,2025-02-06,"""NVDA"" AI",2,2,ok
+AMZN_20250206,AMZN,PLTR,peer_spillover,2025-01-31,2025-02-06,"""PLTR"" AI",2,2,ok
+AMZN_20250206,AMZN,AI export controls,regulation_spillover,2025-01-31,2025-02-06,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+AMZN_20250206,AMZN,AI regulation,regulation_spillover,2025-01-31,2025-02-06,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+AMZN_20250501,AMZN,Amazon.com Inc,company_direct,2025-04-25,2025-05-01,"(""AMZN"" OR ""Amazon"" OR ""Amazon.com"") earnings AI",3,3,ok
+AMZN_20250501,AMZN,AI infrastructure demand,event_spillover,2025-04-25,2025-05-01,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+AMZN_20250501,AMZN,Generative AI product launches,event_spillover,2025-04-25,2025-05-01,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+AMZN_20250501,AMZN,CRM,peer_spillover,2025-04-25,2025-05-01,"""CRM"" AI",2,2,ok
+AMZN_20250501,AMZN,GOOGL,peer_spillover,2025-04-25,2025-05-01,"""GOOGL"" AI",2,2,ok
+AMZN_20250501,AMZN,MSFT,peer_spillover,2025-04-25,2025-05-01,"""MSFT"" AI",2,2,ok
+AMZN_20250501,AMZN,NVDA,peer_spillover,2025-04-25,2025-05-01,"""NVDA"" AI",2,2,ok
+AMZN_20250501,AMZN,PLTR,peer_spillover,2025-04-25,2025-05-01,"""PLTR"" AI",2,2,ok
+AMZN_20250501,AMZN,AI export controls,regulation_spillover,2025-04-25,2025-05-01,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+AMZN_20250501,AMZN,AI regulation,regulation_spillover,2025-04-25,2025-05-01,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+AMZN_20250731,AMZN,Amazon.com Inc,company_direct,2025-07-25,2025-07-31,"(""AMZN"" OR ""Amazon"" OR ""Amazon.com"") earnings AI",3,3,ok
+AMZN_20250731,AMZN,AI infrastructure demand,event_spillover,2025-07-25,2025-07-31,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+AMZN_20250731,AMZN,Generative AI product launches,event_spillover,2025-07-25,2025-07-31,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+AMZN_20250731,AMZN,CRM,peer_spillover,2025-07-25,2025-07-31,"""CRM"" AI",2,2,ok
+AMZN_20250731,AMZN,GOOGL,peer_spillover,2025-07-25,2025-07-31,"""GOOGL"" AI",2,2,ok
+AMZN_20250731,AMZN,MSFT,peer_spillover,2025-07-25,2025-07-31,"""MSFT"" AI",2,2,ok
+AMZN_20250731,AMZN,NVDA,peer_spillover,2025-07-25,2025-07-31,"""NVDA"" AI",2,2,ok
+AMZN_20250731,AMZN,PLTR,peer_spillover,2025-07-25,2025-07-31,"""PLTR"" AI",2,2,ok
+AMZN_20250731,AMZN,AI export controls,regulation_spillover,2025-07-25,2025-07-31,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+AMZN_20250731,AMZN,AI regulation,regulation_spillover,2025-07-25,2025-07-31,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+AMZN_20251030,AMZN,Amazon.com Inc,company_direct,2025-10-24,2025-10-30,"(""AMZN"" OR ""Amazon"" OR ""Amazon.com"") earnings AI",3,3,ok
+AMZN_20251030,AMZN,AI infrastructure demand,event_spillover,2025-10-24,2025-10-30,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+AMZN_20251030,AMZN,Generative AI product launches,event_spillover,2025-10-24,2025-10-30,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+AMZN_20251030,AMZN,CRM,peer_spillover,2025-10-24,2025-10-30,"""CRM"" AI",2,2,ok
+AMZN_20251030,AMZN,GOOGL,peer_spillover,2025-10-24,2025-10-30,"""GOOGL"" AI",2,2,ok
+AMZN_20251030,AMZN,MSFT,peer_spillover,2025-10-24,2025-10-30,"""MSFT"" AI",2,2,ok
+AMZN_20251030,AMZN,NVDA,peer_spillover,2025-10-24,2025-10-30,"""NVDA"" AI",2,2,ok
+AMZN_20251030,AMZN,PLTR,peer_spillover,2025-10-24,2025-10-30,"""PLTR"" AI",2,2,ok
+AMZN_20251030,AMZN,AI export controls,regulation_spillover,2025-10-24,2025-10-30,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+AMZN_20251030,AMZN,AI regulation,regulation_spillover,2025-10-24,2025-10-30,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+AMZN_20260205,AMZN,Amazon.com Inc,company_direct,2026-01-30,2026-02-05,"(""AMZN"" OR ""Amazon"" OR ""Amazon.com"") earnings AI",3,3,ok
+AMZN_20260205,AMZN,AI infrastructure demand,event_spillover,2026-01-30,2026-02-05,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+AMZN_20260205,AMZN,Generative AI product launches,event_spillover,2026-01-30,2026-02-05,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+AMZN_20260205,AMZN,CRM,peer_spillover,2026-01-30,2026-02-05,"""CRM"" AI",2,2,ok
+AMZN_20260205,AMZN,GOOGL,peer_spillover,2026-01-30,2026-02-05,"""GOOGL"" AI",2,2,ok
+AMZN_20260205,AMZN,MSFT,peer_spillover,2026-01-30,2026-02-05,"""MSFT"" AI",2,2,ok
+AMZN_20260205,AMZN,NVDA,peer_spillover,2026-01-30,2026-02-05,"""NVDA"" AI",2,2,ok
+AMZN_20260205,AMZN,PLTR,peer_spillover,2026-01-30,2026-02-05,"""PLTR"" AI",2,2,ok
+AMZN_20260205,AMZN,AI export controls,regulation_spillover,2026-01-30,2026-02-05,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+AMZN_20260205,AMZN,AI regulation,regulation_spillover,2026-01-30,2026-02-05,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+CRM_20240529,CRM,Salesforce Inc,company_direct,2024-05-23,2024-05-29,"(""CRM"" OR ""Salesforce"" OR ""Salesforce Inc"") earnings AI",3,3,ok
+CRM_20240529,CRM,AI infrastructure demand,event_spillover,2024-05-23,2024-05-29,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+CRM_20240529,CRM,Generative AI product launches,event_spillover,2024-05-23,2024-05-29,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+CRM_20240529,CRM,AMZN,peer_spillover,2024-05-23,2024-05-29,"""AMZN"" AI",2,2,ok
+CRM_20240529,CRM,GOOGL,peer_spillover,2024-05-23,2024-05-29,"""GOOGL"" AI",2,2,ok
+CRM_20240529,CRM,MSFT,peer_spillover,2024-05-23,2024-05-29,"""MSFT"" AI",2,2,ok
+CRM_20240529,CRM,NVDA,peer_spillover,2024-05-23,2024-05-29,"""NVDA"" AI",2,2,ok
+CRM_20240529,CRM,PLTR,peer_spillover,2024-05-23,2024-05-29,"""PLTR"" AI",2,2,ok
+CRM_20240529,CRM,AI export controls,regulation_spillover,2024-05-23,2024-05-29,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+CRM_20240529,CRM,AI regulation,regulation_spillover,2024-05-23,2024-05-29,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+CRM_20240828,CRM,Salesforce Inc,company_direct,2024-08-22,2024-08-28,"(""CRM"" OR ""Salesforce"" OR ""Salesforce Inc"") earnings AI",3,3,ok
+CRM_20240828,CRM,AI infrastructure demand,event_spillover,2024-08-22,2024-08-28,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+CRM_20240828,CRM,Generative AI product launches,event_spillover,2024-08-22,2024-08-28,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+CRM_20240828,CRM,AMZN,peer_spillover,2024-08-22,2024-08-28,"""AMZN"" AI",2,2,ok
+CRM_20240828,CRM,GOOGL,peer_spillover,2024-08-22,2024-08-28,"""GOOGL"" AI",2,2,ok
+CRM_20240828,CRM,MSFT,peer_spillover,2024-08-22,2024-08-28,"""MSFT"" AI",2,2,ok
+CRM_20240828,CRM,NVDA,peer_spillover,2024-08-22,2024-08-28,"""NVDA"" AI",2,2,ok
+CRM_20240828,CRM,PLTR,peer_spillover,2024-08-22,2024-08-28,"""PLTR"" AI",2,2,ok
+CRM_20240828,CRM,AI export controls,regulation_spillover,2024-08-22,2024-08-28,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+CRM_20240828,CRM,AI regulation,regulation_spillover,2024-08-22,2024-08-28,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+CRM_20241203,CRM,Salesforce Inc,company_direct,2024-11-27,2024-12-03,"(""CRM"" OR ""Salesforce"" OR ""Salesforce Inc"") earnings AI",3,3,ok
+CRM_20241203,CRM,AI infrastructure demand,event_spillover,2024-11-27,2024-12-03,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+CRM_20241203,CRM,Generative AI product launches,event_spillover,2024-11-27,2024-12-03,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+CRM_20241203,CRM,AMZN,peer_spillover,2024-11-27,2024-12-03,"""AMZN"" AI",2,2,ok
+CRM_20241203,CRM,GOOGL,peer_spillover,2024-11-27,2024-12-03,"""GOOGL"" AI",2,2,ok
+CRM_20241203,CRM,MSFT,peer_spillover,2024-11-27,2024-12-03,"""MSFT"" AI",2,2,ok
+CRM_20241203,CRM,NVDA,peer_spillover,2024-11-27,2024-12-03,"""NVDA"" AI",2,2,ok
+CRM_20241203,CRM,PLTR,peer_spillover,2024-11-27,2024-12-03,"""PLTR"" AI",2,2,ok
+CRM_20241203,CRM,AI export controls,regulation_spillover,2024-11-27,2024-12-03,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+CRM_20241203,CRM,AI regulation,regulation_spillover,2024-11-27,2024-12-03,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+CRM_20250226,CRM,Salesforce Inc,company_direct,2025-02-20,2025-02-26,"(""CRM"" OR ""Salesforce"" OR ""Salesforce Inc"") earnings AI",3,3,ok
+CRM_20250226,CRM,AI infrastructure demand,event_spillover,2025-02-20,2025-02-26,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+CRM_20250226,CRM,Generative AI product launches,event_spillover,2025-02-20,2025-02-26,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+CRM_20250226,CRM,AMZN,peer_spillover,2025-02-20,2025-02-26,"""AMZN"" AI",2,2,ok
+CRM_20250226,CRM,GOOGL,peer_spillover,2025-02-20,2025-02-26,"""GOOGL"" AI",2,2,ok
+CRM_20250226,CRM,MSFT,peer_spillover,2025-02-20,2025-02-26,"""MSFT"" AI",2,2,ok
+CRM_20250226,CRM,NVDA,peer_spillover,2025-02-20,2025-02-26,"""NVDA"" AI",2,2,ok
+CRM_20250226,CRM,PLTR,peer_spillover,2025-02-20,2025-02-26,"""PLTR"" AI",2,2,ok
+CRM_20250226,CRM,AI export controls,regulation_spillover,2025-02-20,2025-02-26,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+CRM_20250226,CRM,AI regulation,regulation_spillover,2025-02-20,2025-02-26,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+CRM_20250528,CRM,Salesforce Inc,company_direct,2025-05-22,2025-05-28,"(""CRM"" OR ""Salesforce"" OR ""Salesforce Inc"") earnings AI",3,3,ok
+CRM_20250528,CRM,AI infrastructure demand,event_spillover,2025-05-22,2025-05-28,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+CRM_20250528,CRM,Generative AI product launches,event_spillover,2025-05-22,2025-05-28,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+CRM_20250528,CRM,AMZN,peer_spillover,2025-05-22,2025-05-28,"""AMZN"" AI",2,2,ok
+CRM_20250528,CRM,GOOGL,peer_spillover,2025-05-22,2025-05-28,"""GOOGL"" AI",2,2,ok
+CRM_20250528,CRM,MSFT,peer_spillover,2025-05-22,2025-05-28,"""MSFT"" AI",2,2,ok
+CRM_20250528,CRM,NVDA,peer_spillover,2025-05-22,2025-05-28,"""NVDA"" AI",2,2,ok
+CRM_20250528,CRM,PLTR,peer_spillover,2025-05-22,2025-05-28,"""PLTR"" AI",2,2,ok
+CRM_20250528,CRM,AI export controls,regulation_spillover,2025-05-22,2025-05-28,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+CRM_20250528,CRM,AI regulation,regulation_spillover,2025-05-22,2025-05-28,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+CRM_20250903,CRM,Salesforce Inc,company_direct,2025-08-28,2025-09-03,"(""CRM"" OR ""Salesforce"" OR ""Salesforce Inc"") earnings AI",3,3,ok
+CRM_20250903,CRM,AI infrastructure demand,event_spillover,2025-08-28,2025-09-03,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+CRM_20250903,CRM,Generative AI product launches,event_spillover,2025-08-28,2025-09-03,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+CRM_20250903,CRM,AMZN,peer_spillover,2025-08-28,2025-09-03,"""AMZN"" AI",2,2,ok
+CRM_20250903,CRM,GOOGL,peer_spillover,2025-08-28,2025-09-03,"""GOOGL"" AI",2,2,ok
+CRM_20250903,CRM,MSFT,peer_spillover,2025-08-28,2025-09-03,"""MSFT"" AI",2,2,ok
+CRM_20250903,CRM,NVDA,peer_spillover,2025-08-28,2025-09-03,"""NVDA"" AI",2,2,ok
+CRM_20250903,CRM,PLTR,peer_spillover,2025-08-28,2025-09-03,"""PLTR"" AI",2,2,ok
+CRM_20250903,CRM,AI export controls,regulation_spillover,2025-08-28,2025-09-03,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+CRM_20250903,CRM,AI regulation,regulation_spillover,2025-08-28,2025-09-03,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+CRM_20251203,CRM,Salesforce Inc,company_direct,2025-11-27,2025-12-03,"(""CRM"" OR ""Salesforce"" OR ""Salesforce Inc"") earnings AI",3,3,ok
+CRM_20251203,CRM,AI infrastructure demand,event_spillover,2025-11-27,2025-12-03,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+CRM_20251203,CRM,Generative AI product launches,event_spillover,2025-11-27,2025-12-03,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+CRM_20251203,CRM,AMZN,peer_spillover,2025-11-27,2025-12-03,"""AMZN"" AI",2,2,ok
+CRM_20251203,CRM,GOOGL,peer_spillover,2025-11-27,2025-12-03,"""GOOGL"" AI",2,2,ok
+CRM_20251203,CRM,MSFT,peer_spillover,2025-11-27,2025-12-03,"""MSFT"" AI",2,2,ok
+CRM_20251203,CRM,NVDA,peer_spillover,2025-11-27,2025-12-03,"""NVDA"" AI",2,2,ok
+CRM_20251203,CRM,PLTR,peer_spillover,2025-11-27,2025-12-03,"""PLTR"" AI",2,2,ok
+CRM_20251203,CRM,AI export controls,regulation_spillover,2025-11-27,2025-12-03,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+CRM_20251203,CRM,AI regulation,regulation_spillover,2025-11-27,2025-12-03,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+CRM_20260225,CRM,Salesforce Inc,company_direct,2026-02-19,2026-02-25,"(""CRM"" OR ""Salesforce"" OR ""Salesforce Inc"") earnings AI",3,3,ok
+CRM_20260225,CRM,AI infrastructure demand,event_spillover,2026-02-19,2026-02-25,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+CRM_20260225,CRM,Generative AI product launches,event_spillover,2026-02-19,2026-02-25,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+CRM_20260225,CRM,AMZN,peer_spillover,2026-02-19,2026-02-25,"""AMZN"" AI",2,2,ok
+CRM_20260225,CRM,GOOGL,peer_spillover,2026-02-19,2026-02-25,"""GOOGL"" AI",2,2,ok
+CRM_20260225,CRM,MSFT,peer_spillover,2026-02-19,2026-02-25,"""MSFT"" AI",2,2,ok
+CRM_20260225,CRM,NVDA,peer_spillover,2026-02-19,2026-02-25,"""NVDA"" AI",2,2,ok
+CRM_20260225,CRM,PLTR,peer_spillover,2026-02-19,2026-02-25,"""PLTR"" AI",2,2,ok
+CRM_20260225,CRM,AI export controls,regulation_spillover,2026-02-19,2026-02-25,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+CRM_20260225,CRM,AI regulation,regulation_spillover,2026-02-19,2026-02-25,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+GOOGL_20240425,GOOGL,Alphabet Inc,company_direct,2024-04-19,2024-04-25,"(""GOOGL"" OR ""Alphabet"" OR ""Google"") earnings AI",3,3,ok
+GOOGL_20240425,GOOGL,AI infrastructure demand,event_spillover,2024-04-19,2024-04-25,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+GOOGL_20240425,GOOGL,Generative AI product launches,event_spillover,2024-04-19,2024-04-25,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+GOOGL_20240425,GOOGL,AMZN,peer_spillover,2024-04-19,2024-04-25,"""AMZN"" AI",2,2,ok
+GOOGL_20240425,GOOGL,CRM,peer_spillover,2024-04-19,2024-04-25,"""CRM"" AI",2,2,ok
+GOOGL_20240425,GOOGL,META,peer_spillover,2024-04-19,2024-04-25,"""META"" AI",2,2,ok
+GOOGL_20240425,GOOGL,MSFT,peer_spillover,2024-04-19,2024-04-25,"""MSFT"" AI",2,2,ok
+GOOGL_20240425,GOOGL,NVDA,peer_spillover,2024-04-19,2024-04-25,"""NVDA"" AI",2,2,ok
+GOOGL_20240425,GOOGL,AI export controls,regulation_spillover,2024-04-19,2024-04-25,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+GOOGL_20240425,GOOGL,AI regulation,regulation_spillover,2024-04-19,2024-04-25,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+GOOGL_20240723,GOOGL,Alphabet Inc,company_direct,2024-07-17,2024-07-23,"(""GOOGL"" OR ""Alphabet"" OR ""Google"") earnings AI",3,3,ok
+GOOGL_20240723,GOOGL,AI infrastructure demand,event_spillover,2024-07-17,2024-07-23,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+GOOGL_20240723,GOOGL,Generative AI product launches,event_spillover,2024-07-17,2024-07-23,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+GOOGL_20240723,GOOGL,AMZN,peer_spillover,2024-07-17,2024-07-23,"""AMZN"" AI",2,2,ok
+GOOGL_20240723,GOOGL,CRM,peer_spillover,2024-07-17,2024-07-23,"""CRM"" AI",2,2,ok
+GOOGL_20240723,GOOGL,META,peer_spillover,2024-07-17,2024-07-23,"""META"" AI",2,2,ok
+GOOGL_20240723,GOOGL,MSFT,peer_spillover,2024-07-17,2024-07-23,"""MSFT"" AI",2,2,ok
+GOOGL_20240723,GOOGL,NVDA,peer_spillover,2024-07-17,2024-07-23,"""NVDA"" AI",2,2,ok
+GOOGL_20240723,GOOGL,AI export controls,regulation_spillover,2024-07-17,2024-07-23,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+GOOGL_20240723,GOOGL,AI regulation,regulation_spillover,2024-07-17,2024-07-23,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+GOOGL_20241029,GOOGL,Alphabet Inc,company_direct,2024-10-23,2024-10-29,"(""GOOGL"" OR ""Alphabet"" OR ""Google"") earnings AI",3,3,ok
+GOOGL_20241029,GOOGL,AI infrastructure demand,event_spillover,2024-10-23,2024-10-29,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+GOOGL_20241029,GOOGL,Generative AI product launches,event_spillover,2024-10-23,2024-10-29,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+GOOGL_20241029,GOOGL,AMZN,peer_spillover,2024-10-23,2024-10-29,"""AMZN"" AI",2,2,ok
+GOOGL_20241029,GOOGL,CRM,peer_spillover,2024-10-23,2024-10-29,"""CRM"" AI",2,2,ok
+GOOGL_20241029,GOOGL,META,peer_spillover,2024-10-23,2024-10-29,"""META"" AI",2,2,ok
+GOOGL_20241029,GOOGL,MSFT,peer_spillover,2024-10-23,2024-10-29,"""MSFT"" AI",2,2,ok
+GOOGL_20241029,GOOGL,NVDA,peer_spillover,2024-10-23,2024-10-29,"""NVDA"" AI",2,2,ok
+GOOGL_20241029,GOOGL,AI export controls,regulation_spillover,2024-10-23,2024-10-29,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+GOOGL_20241029,GOOGL,AI regulation,regulation_spillover,2024-10-23,2024-10-29,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+GOOGL_20250204,GOOGL,Alphabet Inc,company_direct,2025-01-29,2025-02-04,"(""GOOGL"" OR ""Alphabet"" OR ""Google"") earnings AI",3,3,ok
+GOOGL_20250204,GOOGL,AI infrastructure demand,event_spillover,2025-01-29,2025-02-04,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+GOOGL_20250204,GOOGL,Generative AI product launches,event_spillover,2025-01-29,2025-02-04,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+GOOGL_20250204,GOOGL,AMZN,peer_spillover,2025-01-29,2025-02-04,"""AMZN"" AI",2,2,ok
+GOOGL_20250204,GOOGL,CRM,peer_spillover,2025-01-29,2025-02-04,"""CRM"" AI",2,2,ok
+GOOGL_20250204,GOOGL,META,peer_spillover,2025-01-29,2025-02-04,"""META"" AI",2,2,ok
+GOOGL_20250204,GOOGL,MSFT,peer_spillover,2025-01-29,2025-02-04,"""MSFT"" AI",2,2,ok
+GOOGL_20250204,GOOGL,NVDA,peer_spillover,2025-01-29,2025-02-04,"""NVDA"" AI",2,2,ok
+GOOGL_20250204,GOOGL,AI export controls,regulation_spillover,2025-01-29,2025-02-04,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+GOOGL_20250204,GOOGL,AI regulation,regulation_spillover,2025-01-29,2025-02-04,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+GOOGL_20250424,GOOGL,Alphabet Inc,company_direct,2025-04-18,2025-04-24,"(""GOOGL"" OR ""Alphabet"" OR ""Google"") earnings AI",3,3,ok
+GOOGL_20250424,GOOGL,AI infrastructure demand,event_spillover,2025-04-18,2025-04-24,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+GOOGL_20250424,GOOGL,Generative AI product launches,event_spillover,2025-04-18,2025-04-24,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+GOOGL_20250424,GOOGL,AMZN,peer_spillover,2025-04-18,2025-04-24,"""AMZN"" AI",2,2,ok
+GOOGL_20250424,GOOGL,CRM,peer_spillover,2025-04-18,2025-04-24,"""CRM"" AI",2,2,ok
+GOOGL_20250424,GOOGL,META,peer_spillover,2025-04-18,2025-04-24,"""META"" AI",2,2,ok
+GOOGL_20250424,GOOGL,MSFT,peer_spillover,2025-04-18,2025-04-24,"""MSFT"" AI",2,2,ok
+GOOGL_20250424,GOOGL,NVDA,peer_spillover,2025-04-18,2025-04-24,"""NVDA"" AI",2,2,ok
+GOOGL_20250424,GOOGL,AI export controls,regulation_spillover,2025-04-18,2025-04-24,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+GOOGL_20250424,GOOGL,AI regulation,regulation_spillover,2025-04-18,2025-04-24,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+GOOGL_20250723,GOOGL,Alphabet Inc,company_direct,2025-07-17,2025-07-23,"(""GOOGL"" OR ""Alphabet"" OR ""Google"") earnings AI",3,3,ok
+GOOGL_20250723,GOOGL,AI infrastructure demand,event_spillover,2025-07-17,2025-07-23,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+GOOGL_20250723,GOOGL,Generative AI product launches,event_spillover,2025-07-17,2025-07-23,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+GOOGL_20250723,GOOGL,AMZN,peer_spillover,2025-07-17,2025-07-23,"""AMZN"" AI",2,2,ok
+GOOGL_20250723,GOOGL,CRM,peer_spillover,2025-07-17,2025-07-23,"""CRM"" AI",2,2,ok
+GOOGL_20250723,GOOGL,META,peer_spillover,2025-07-17,2025-07-23,"""META"" AI",2,2,ok
+GOOGL_20250723,GOOGL,MSFT,peer_spillover,2025-07-17,2025-07-23,"""MSFT"" AI",2,2,ok
+GOOGL_20250723,GOOGL,NVDA,peer_spillover,2025-07-17,2025-07-23,"""NVDA"" AI",2,2,ok
+GOOGL_20250723,GOOGL,AI export controls,regulation_spillover,2025-07-17,2025-07-23,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+GOOGL_20250723,GOOGL,AI regulation,regulation_spillover,2025-07-17,2025-07-23,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+GOOGL_20251029,GOOGL,Alphabet Inc,company_direct,2025-10-23,2025-10-29,"(""GOOGL"" OR ""Alphabet"" OR ""Google"") earnings AI",3,3,ok
+GOOGL_20251029,GOOGL,AI infrastructure demand,event_spillover,2025-10-23,2025-10-29,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+GOOGL_20251029,GOOGL,Generative AI product launches,event_spillover,2025-10-23,2025-10-29,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+GOOGL_20251029,GOOGL,AMZN,peer_spillover,2025-10-23,2025-10-29,"""AMZN"" AI",2,2,ok
+GOOGL_20251029,GOOGL,CRM,peer_spillover,2025-10-23,2025-10-29,"""CRM"" AI",2,2,ok
+GOOGL_20251029,GOOGL,META,peer_spillover,2025-10-23,2025-10-29,"""META"" AI",2,2,ok
+GOOGL_20251029,GOOGL,MSFT,peer_spillover,2025-10-23,2025-10-29,"""MSFT"" AI",2,2,ok
+GOOGL_20251029,GOOGL,NVDA,peer_spillover,2025-10-23,2025-10-29,"""NVDA"" AI",2,2,ok
+GOOGL_20251029,GOOGL,AI export controls,regulation_spillover,2025-10-23,2025-10-29,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+GOOGL_20251029,GOOGL,AI regulation,regulation_spillover,2025-10-23,2025-10-29,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+GOOGL_20260204,GOOGL,Alphabet Inc,company_direct,2026-01-29,2026-02-04,"(""GOOGL"" OR ""Alphabet"" OR ""Google"") earnings AI",3,3,ok
+GOOGL_20260204,GOOGL,AI infrastructure demand,event_spillover,2026-01-29,2026-02-04,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+GOOGL_20260204,GOOGL,Generative AI product launches,event_spillover,2026-01-29,2026-02-04,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+GOOGL_20260204,GOOGL,AMZN,peer_spillover,2026-01-29,2026-02-04,"""AMZN"" AI",2,2,ok
+GOOGL_20260204,GOOGL,CRM,peer_spillover,2026-01-29,2026-02-04,"""CRM"" AI",2,2,ok
+GOOGL_20260204,GOOGL,META,peer_spillover,2026-01-29,2026-02-04,"""META"" AI",2,2,ok
+GOOGL_20260204,GOOGL,MSFT,peer_spillover,2026-01-29,2026-02-04,"""MSFT"" AI",2,2,ok
+GOOGL_20260204,GOOGL,NVDA,peer_spillover,2026-01-29,2026-02-04,"""NVDA"" AI",2,2,ok
+GOOGL_20260204,GOOGL,AI export controls,regulation_spillover,2026-01-29,2026-02-04,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+GOOGL_20260204,GOOGL,AI regulation,regulation_spillover,2026-01-29,2026-02-04,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+META_20240424,META,Meta Platforms Inc,company_direct,2024-04-18,2024-04-24,"(""META"" OR ""Meta"" OR ""Meta Platforms"") earnings AI",3,3,ok
+META_20240424,META,AI infrastructure demand,event_spillover,2024-04-18,2024-04-24,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+META_20240424,META,Generative AI product launches,event_spillover,2024-04-18,2024-04-24,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+META_20240424,META,AMZN,peer_spillover,2024-04-18,2024-04-24,"""AMZN"" AI",2,2,ok
+META_20240424,META,GOOGL,peer_spillover,2024-04-18,2024-04-24,"""GOOGL"" AI",2,2,ok
+META_20240424,META,MSFT,peer_spillover,2024-04-18,2024-04-24,"""MSFT"" AI",2,2,ok
+META_20240424,META,NVDA,peer_spillover,2024-04-18,2024-04-24,"""NVDA"" AI",2,2,ok
+META_20240424,META,AI export controls,regulation_spillover,2024-04-18,2024-04-24,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+META_20240424,META,AI regulation,regulation_spillover,2024-04-18,2024-04-24,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+META_20240731,META,Meta Platforms Inc,company_direct,2024-07-25,2024-07-31,"(""META"" OR ""Meta"" OR ""Meta Platforms"") earnings AI",3,3,ok
+META_20240731,META,AI infrastructure demand,event_spillover,2024-07-25,2024-07-31,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+META_20240731,META,Generative AI product launches,event_spillover,2024-07-25,2024-07-31,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+META_20240731,META,AMZN,peer_spillover,2024-07-25,2024-07-31,"""AMZN"" AI",2,2,ok
+META_20240731,META,GOOGL,peer_spillover,2024-07-25,2024-07-31,"""GOOGL"" AI",2,2,ok
+META_20240731,META,MSFT,peer_spillover,2024-07-25,2024-07-31,"""MSFT"" AI",2,2,ok
+META_20240731,META,NVDA,peer_spillover,2024-07-25,2024-07-31,"""NVDA"" AI",2,2,ok
+META_20240731,META,AI export controls,regulation_spillover,2024-07-25,2024-07-31,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+META_20240731,META,AI regulation,regulation_spillover,2024-07-25,2024-07-31,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+META_20241030,META,Meta Platforms Inc,company_direct,2024-10-24,2024-10-30,"(""META"" OR ""Meta"" OR ""Meta Platforms"") earnings AI",3,3,ok
+META_20241030,META,AI infrastructure demand,event_spillover,2024-10-24,2024-10-30,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+META_20241030,META,Generative AI product launches,event_spillover,2024-10-24,2024-10-30,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+META_20241030,META,AMZN,peer_spillover,2024-10-24,2024-10-30,"""AMZN"" AI",2,2,ok
+META_20241030,META,GOOGL,peer_spillover,2024-10-24,2024-10-30,"""GOOGL"" AI",2,2,ok
+META_20241030,META,MSFT,peer_spillover,2024-10-24,2024-10-30,"""MSFT"" AI",2,2,ok
+META_20241030,META,NVDA,peer_spillover,2024-10-24,2024-10-30,"""NVDA"" AI",2,2,ok
+META_20241030,META,AI export controls,regulation_spillover,2024-10-24,2024-10-30,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+META_20241030,META,AI regulation,regulation_spillover,2024-10-24,2024-10-30,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+META_20250129,META,Meta Platforms Inc,company_direct,2025-01-23,2025-01-29,"(""META"" OR ""Meta"" OR ""Meta Platforms"") earnings AI",3,3,ok
+META_20250129,META,AI infrastructure demand,event_spillover,2025-01-23,2025-01-29,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+META_20250129,META,Generative AI product launches,event_spillover,2025-01-23,2025-01-29,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+META_20250129,META,AMZN,peer_spillover,2025-01-23,2025-01-29,"""AMZN"" AI",2,2,ok
+META_20250129,META,GOOGL,peer_spillover,2025-01-23,2025-01-29,"""GOOGL"" AI",2,2,ok
+META_20250129,META,MSFT,peer_spillover,2025-01-23,2025-01-29,"""MSFT"" AI",2,2,ok
+META_20250129,META,NVDA,peer_spillover,2025-01-23,2025-01-29,"""NVDA"" AI",2,2,ok
+META_20250129,META,AI export controls,regulation_spillover,2025-01-23,2025-01-29,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+META_20250129,META,AI regulation,regulation_spillover,2025-01-23,2025-01-29,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+META_20250430,META,Meta Platforms Inc,company_direct,2025-04-24,2025-04-30,"(""META"" OR ""Meta"" OR ""Meta Platforms"") earnings AI",3,3,ok
+META_20250430,META,AI infrastructure demand,event_spillover,2025-04-24,2025-04-30,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+META_20250430,META,Generative AI product launches,event_spillover,2025-04-24,2025-04-30,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+META_20250430,META,AMZN,peer_spillover,2025-04-24,2025-04-30,"""AMZN"" AI",2,2,ok
+META_20250430,META,GOOGL,peer_spillover,2025-04-24,2025-04-30,"""GOOGL"" AI",2,2,ok
+META_20250430,META,MSFT,peer_spillover,2025-04-24,2025-04-30,"""MSFT"" AI",2,2,ok
+META_20250430,META,NVDA,peer_spillover,2025-04-24,2025-04-30,"""NVDA"" AI",2,2,ok
+META_20250430,META,AI export controls,regulation_spillover,2025-04-24,2025-04-30,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+META_20250430,META,AI regulation,regulation_spillover,2025-04-24,2025-04-30,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+META_20250730,META,Meta Platforms Inc,company_direct,2025-07-24,2025-07-30,"(""META"" OR ""Meta"" OR ""Meta Platforms"") earnings AI",3,3,ok
+META_20250730,META,AI infrastructure demand,event_spillover,2025-07-24,2025-07-30,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+META_20250730,META,Generative AI product launches,event_spillover,2025-07-24,2025-07-30,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+META_20250730,META,AMZN,peer_spillover,2025-07-24,2025-07-30,"""AMZN"" AI",2,2,ok
+META_20250730,META,GOOGL,peer_spillover,2025-07-24,2025-07-30,"""GOOGL"" AI",2,2,ok
+META_20250730,META,MSFT,peer_spillover,2025-07-24,2025-07-30,"""MSFT"" AI",2,2,ok
+META_20250730,META,NVDA,peer_spillover,2025-07-24,2025-07-30,"""NVDA"" AI",2,2,ok
+META_20250730,META,AI export controls,regulation_spillover,2025-07-24,2025-07-30,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+META_20250730,META,AI regulation,regulation_spillover,2025-07-24,2025-07-30,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+META_20251029,META,Meta Platforms Inc,company_direct,2025-10-23,2025-10-29,"(""META"" OR ""Meta"" OR ""Meta Platforms"") earnings AI",3,3,ok
+META_20251029,META,AI infrastructure demand,event_spillover,2025-10-23,2025-10-29,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+META_20251029,META,Generative AI product launches,event_spillover,2025-10-23,2025-10-29,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+META_20251029,META,AMZN,peer_spillover,2025-10-23,2025-10-29,"""AMZN"" AI",2,2,ok
+META_20251029,META,GOOGL,peer_spillover,2025-10-23,2025-10-29,"""GOOGL"" AI",2,2,ok
+META_20251029,META,MSFT,peer_spillover,2025-10-23,2025-10-29,"""MSFT"" AI",2,2,ok
+META_20251029,META,NVDA,peer_spillover,2025-10-23,2025-10-29,"""NVDA"" AI",2,2,ok
+META_20251029,META,AI export controls,regulation_spillover,2025-10-23,2025-10-29,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+META_20251029,META,AI regulation,regulation_spillover,2025-10-23,2025-10-29,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+META_20260128,META,Meta Platforms Inc,company_direct,2026-01-22,2026-01-28,"(""META"" OR ""Meta"" OR ""Meta Platforms"") earnings AI",3,3,ok
+META_20260128,META,AI infrastructure demand,event_spillover,2026-01-22,2026-01-28,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+META_20260128,META,Generative AI product launches,event_spillover,2026-01-22,2026-01-28,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+META_20260128,META,AMZN,peer_spillover,2026-01-22,2026-01-28,"""AMZN"" AI",2,2,ok
+META_20260128,META,GOOGL,peer_spillover,2026-01-22,2026-01-28,"""GOOGL"" AI",2,2,ok
+META_20260128,META,MSFT,peer_spillover,2026-01-22,2026-01-28,"""MSFT"" AI",2,2,ok
+META_20260128,META,NVDA,peer_spillover,2026-01-22,2026-01-28,"""NVDA"" AI",2,2,ok
+META_20260128,META,AI export controls,regulation_spillover,2026-01-22,2026-01-28,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+META_20260128,META,AI regulation,regulation_spillover,2026-01-22,2026-01-28,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+MSFT_20240425,MSFT,Microsoft Corporation,company_direct,2024-04-19,2024-04-25,"(""MSFT"" OR ""Microsoft"" OR ""Microsoft Corporation"") earnings AI",3,3,ok
+MSFT_20240425,MSFT,AI infrastructure demand,event_spillover,2024-04-19,2024-04-25,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+MSFT_20240425,MSFT,Generative AI product launches,event_spillover,2024-04-19,2024-04-25,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+MSFT_20240425,MSFT,AMZN,peer_spillover,2024-04-19,2024-04-25,"""AMZN"" AI",2,2,ok
+MSFT_20240425,MSFT,CRM,peer_spillover,2024-04-19,2024-04-25,"""CRM"" AI",2,2,ok
+MSFT_20240425,MSFT,GOOGL,peer_spillover,2024-04-19,2024-04-25,"""GOOGL"" AI",2,2,ok
+MSFT_20240425,MSFT,NVDA,peer_spillover,2024-04-19,2024-04-25,"""NVDA"" AI",2,2,ok
+MSFT_20240425,MSFT,PLTR,peer_spillover,2024-04-19,2024-04-25,"""PLTR"" AI",2,2,ok
+MSFT_20240425,MSFT,AI export controls,regulation_spillover,2024-04-19,2024-04-25,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+MSFT_20240425,MSFT,AI regulation,regulation_spillover,2024-04-19,2024-04-25,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+MSFT_20240730,MSFT,Microsoft Corporation,company_direct,2024-07-24,2024-07-30,"(""MSFT"" OR ""Microsoft"" OR ""Microsoft Corporation"") earnings AI",3,3,ok
+MSFT_20240730,MSFT,AI infrastructure demand,event_spillover,2024-07-24,2024-07-30,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+MSFT_20240730,MSFT,Generative AI product launches,event_spillover,2024-07-24,2024-07-30,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+MSFT_20240730,MSFT,AMZN,peer_spillover,2024-07-24,2024-07-30,"""AMZN"" AI",2,2,ok
+MSFT_20240730,MSFT,CRM,peer_spillover,2024-07-24,2024-07-30,"""CRM"" AI",2,2,ok
+MSFT_20240730,MSFT,GOOGL,peer_spillover,2024-07-24,2024-07-30,"""GOOGL"" AI",2,2,ok
+MSFT_20240730,MSFT,NVDA,peer_spillover,2024-07-24,2024-07-30,"""NVDA"" AI",2,2,ok
+MSFT_20240730,MSFT,PLTR,peer_spillover,2024-07-24,2024-07-30,"""PLTR"" AI",2,2,ok
+MSFT_20240730,MSFT,AI export controls,regulation_spillover,2024-07-24,2024-07-30,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+MSFT_20240730,MSFT,AI regulation,regulation_spillover,2024-07-24,2024-07-30,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+MSFT_20241030,MSFT,Microsoft Corporation,company_direct,2024-10-24,2024-10-30,"(""MSFT"" OR ""Microsoft"" OR ""Microsoft Corporation"") earnings AI",3,3,ok
+MSFT_20241030,MSFT,AI infrastructure demand,event_spillover,2024-10-24,2024-10-30,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+MSFT_20241030,MSFT,Generative AI product launches,event_spillover,2024-10-24,2024-10-30,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+MSFT_20241030,MSFT,AMZN,peer_spillover,2024-10-24,2024-10-30,"""AMZN"" AI",2,2,ok
+MSFT_20241030,MSFT,CRM,peer_spillover,2024-10-24,2024-10-30,"""CRM"" AI",2,2,ok
+MSFT_20241030,MSFT,GOOGL,peer_spillover,2024-10-24,2024-10-30,"""GOOGL"" AI",2,2,ok
+MSFT_20241030,MSFT,NVDA,peer_spillover,2024-10-24,2024-10-30,"""NVDA"" AI",2,2,ok
+MSFT_20241030,MSFT,PLTR,peer_spillover,2024-10-24,2024-10-30,"""PLTR"" AI",2,2,ok
+MSFT_20241030,MSFT,AI export controls,regulation_spillover,2024-10-24,2024-10-30,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+MSFT_20241030,MSFT,AI regulation,regulation_spillover,2024-10-24,2024-10-30,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+MSFT_20250129,MSFT,Microsoft Corporation,company_direct,2025-01-23,2025-01-29,"(""MSFT"" OR ""Microsoft"" OR ""Microsoft Corporation"") earnings AI",3,3,ok
+MSFT_20250129,MSFT,AI infrastructure demand,event_spillover,2025-01-23,2025-01-29,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+MSFT_20250129,MSFT,Generative AI product launches,event_spillover,2025-01-23,2025-01-29,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+MSFT_20250129,MSFT,AMZN,peer_spillover,2025-01-23,2025-01-29,"""AMZN"" AI",2,2,ok
+MSFT_20250129,MSFT,CRM,peer_spillover,2025-01-23,2025-01-29,"""CRM"" AI",2,2,ok
+MSFT_20250129,MSFT,GOOGL,peer_spillover,2025-01-23,2025-01-29,"""GOOGL"" AI",2,2,ok
+MSFT_20250129,MSFT,NVDA,peer_spillover,2025-01-23,2025-01-29,"""NVDA"" AI",2,2,ok
+MSFT_20250129,MSFT,PLTR,peer_spillover,2025-01-23,2025-01-29,"""PLTR"" AI",2,2,ok
+MSFT_20250129,MSFT,AI export controls,regulation_spillover,2025-01-23,2025-01-29,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+MSFT_20250129,MSFT,AI regulation,regulation_spillover,2025-01-23,2025-01-29,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+MSFT_20250430,MSFT,Microsoft Corporation,company_direct,2025-04-24,2025-04-30,"(""MSFT"" OR ""Microsoft"" OR ""Microsoft Corporation"") earnings AI",3,3,ok
+MSFT_20250430,MSFT,AI infrastructure demand,event_spillover,2025-04-24,2025-04-30,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+MSFT_20250430,MSFT,Generative AI product launches,event_spillover,2025-04-24,2025-04-30,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+MSFT_20250430,MSFT,AMZN,peer_spillover,2025-04-24,2025-04-30,"""AMZN"" AI",2,2,ok
+MSFT_20250430,MSFT,CRM,peer_spillover,2025-04-24,2025-04-30,"""CRM"" AI",2,2,ok
+MSFT_20250430,MSFT,GOOGL,peer_spillover,2025-04-24,2025-04-30,"""GOOGL"" AI",2,2,ok
+MSFT_20250430,MSFT,NVDA,peer_spillover,2025-04-24,2025-04-30,"""NVDA"" AI",2,2,ok
+MSFT_20250430,MSFT,PLTR,peer_spillover,2025-04-24,2025-04-30,"""PLTR"" AI",2,2,ok
+MSFT_20250430,MSFT,AI export controls,regulation_spillover,2025-04-24,2025-04-30,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+MSFT_20250430,MSFT,AI regulation,regulation_spillover,2025-04-24,2025-04-30,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+MSFT_20250730,MSFT,Microsoft Corporation,company_direct,2025-07-24,2025-07-30,"(""MSFT"" OR ""Microsoft"" OR ""Microsoft Corporation"") earnings AI",3,3,ok
+MSFT_20250730,MSFT,AI infrastructure demand,event_spillover,2025-07-24,2025-07-30,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+MSFT_20250730,MSFT,Generative AI product launches,event_spillover,2025-07-24,2025-07-30,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+MSFT_20250730,MSFT,AMZN,peer_spillover,2025-07-24,2025-07-30,"""AMZN"" AI",2,2,ok
+MSFT_20250730,MSFT,CRM,peer_spillover,2025-07-24,2025-07-30,"""CRM"" AI",2,2,ok
+MSFT_20250730,MSFT,GOOGL,peer_spillover,2025-07-24,2025-07-30,"""GOOGL"" AI",2,2,ok
+MSFT_20250730,MSFT,NVDA,peer_spillover,2025-07-24,2025-07-30,"""NVDA"" AI",2,2,ok
+MSFT_20250730,MSFT,PLTR,peer_spillover,2025-07-24,2025-07-30,"""PLTR"" AI",2,2,ok
+MSFT_20250730,MSFT,AI export controls,regulation_spillover,2025-07-24,2025-07-30,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+MSFT_20250730,MSFT,AI regulation,regulation_spillover,2025-07-24,2025-07-30,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+MSFT_20251029,MSFT,Microsoft Corporation,company_direct,2025-10-23,2025-10-29,"(""MSFT"" OR ""Microsoft"" OR ""Microsoft Corporation"") earnings AI",3,3,ok
+MSFT_20251029,MSFT,AI infrastructure demand,event_spillover,2025-10-23,2025-10-29,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+MSFT_20251029,MSFT,Generative AI product launches,event_spillover,2025-10-23,2025-10-29,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+MSFT_20251029,MSFT,AMZN,peer_spillover,2025-10-23,2025-10-29,"""AMZN"" AI",2,2,ok
+MSFT_20251029,MSFT,CRM,peer_spillover,2025-10-23,2025-10-29,"""CRM"" AI",2,2,ok
+MSFT_20251029,MSFT,GOOGL,peer_spillover,2025-10-23,2025-10-29,"""GOOGL"" AI",2,2,ok
+MSFT_20251029,MSFT,NVDA,peer_spillover,2025-10-23,2025-10-29,"""NVDA"" AI",2,2,ok
+MSFT_20251029,MSFT,PLTR,peer_spillover,2025-10-23,2025-10-29,"""PLTR"" AI",2,2,ok
+MSFT_20251029,MSFT,AI export controls,regulation_spillover,2025-10-23,2025-10-29,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+MSFT_20251029,MSFT,AI regulation,regulation_spillover,2025-10-23,2025-10-29,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+MSFT_20260128,MSFT,Microsoft Corporation,company_direct,2026-01-22,2026-01-28,"(""MSFT"" OR ""Microsoft"" OR ""Microsoft Corporation"") earnings AI",3,3,ok
+MSFT_20260128,MSFT,AI infrastructure demand,event_spillover,2026-01-22,2026-01-28,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+MSFT_20260128,MSFT,Generative AI product launches,event_spillover,2026-01-22,2026-01-28,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+MSFT_20260128,MSFT,AMZN,peer_spillover,2026-01-22,2026-01-28,"""AMZN"" AI",2,2,ok
+MSFT_20260128,MSFT,CRM,peer_spillover,2026-01-22,2026-01-28,"""CRM"" AI",2,2,ok
+MSFT_20260128,MSFT,GOOGL,peer_spillover,2026-01-22,2026-01-28,"""GOOGL"" AI",2,2,ok
+MSFT_20260128,MSFT,NVDA,peer_spillover,2026-01-22,2026-01-28,"""NVDA"" AI",2,2,ok
+MSFT_20260128,MSFT,PLTR,peer_spillover,2026-01-22,2026-01-28,"""PLTR"" AI",2,2,ok
+MSFT_20260128,MSFT,AI export controls,regulation_spillover,2026-01-22,2026-01-28,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+MSFT_20260128,MSFT,AI regulation,regulation_spillover,2026-01-22,2026-01-28,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+NVDA_20240522,NVDA,NVIDIA Corporation,company_direct,2024-05-16,2024-05-22,"(""NVDA"" OR ""NVIDIA"" OR ""NVIDIA Corporation"") earnings AI",3,3,ok
+NVDA_20240522,NVDA,AI infrastructure demand,event_spillover,2024-05-16,2024-05-22,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+NVDA_20240522,NVDA,Generative AI product launches,event_spillover,2024-05-16,2024-05-22,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+NVDA_20240522,NVDA,AMD,peer_spillover,2024-05-16,2024-05-22,"""AMD"" AI",2,2,ok
+NVDA_20240522,NVDA,AMZN,peer_spillover,2024-05-16,2024-05-22,"""AMZN"" AI",2,2,ok
+NVDA_20240522,NVDA,GOOGL,peer_spillover,2024-05-16,2024-05-22,"""GOOGL"" AI",2,2,ok
+NVDA_20240522,NVDA,MSFT,peer_spillover,2024-05-16,2024-05-22,"""MSFT"" AI",2,2,ok
+NVDA_20240522,NVDA,AI export controls,regulation_spillover,2024-05-16,2024-05-22,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+NVDA_20240522,NVDA,AI regulation,regulation_spillover,2024-05-16,2024-05-22,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+NVDA_20240828,NVDA,NVIDIA Corporation,company_direct,2024-08-22,2024-08-28,"(""NVDA"" OR ""NVIDIA"" OR ""NVIDIA Corporation"") earnings AI",3,3,ok
+NVDA_20240828,NVDA,AI infrastructure demand,event_spillover,2024-08-22,2024-08-28,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+NVDA_20240828,NVDA,Generative AI product launches,event_spillover,2024-08-22,2024-08-28,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+NVDA_20240828,NVDA,AMD,peer_spillover,2024-08-22,2024-08-28,"""AMD"" AI",2,2,ok
+NVDA_20240828,NVDA,AMZN,peer_spillover,2024-08-22,2024-08-28,"""AMZN"" AI",2,2,ok
+NVDA_20240828,NVDA,GOOGL,peer_spillover,2024-08-22,2024-08-28,"""GOOGL"" AI",2,2,ok
+NVDA_20240828,NVDA,MSFT,peer_spillover,2024-08-22,2024-08-28,"""MSFT"" AI",2,2,ok
+NVDA_20240828,NVDA,AI export controls,regulation_spillover,2024-08-22,2024-08-28,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+NVDA_20240828,NVDA,AI regulation,regulation_spillover,2024-08-22,2024-08-28,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+NVDA_20241120,NVDA,NVIDIA Corporation,company_direct,2024-11-14,2024-11-20,"(""NVDA"" OR ""NVIDIA"" OR ""NVIDIA Corporation"") earnings AI",3,3,ok
+NVDA_20241120,NVDA,AI infrastructure demand,event_spillover,2024-11-14,2024-11-20,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+NVDA_20241120,NVDA,Generative AI product launches,event_spillover,2024-11-14,2024-11-20,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+NVDA_20241120,NVDA,AMD,peer_spillover,2024-11-14,2024-11-20,"""AMD"" AI",2,2,ok
+NVDA_20241120,NVDA,AMZN,peer_spillover,2024-11-14,2024-11-20,"""AMZN"" AI",2,2,ok
+NVDA_20241120,NVDA,GOOGL,peer_spillover,2024-11-14,2024-11-20,"""GOOGL"" AI",2,2,ok
+NVDA_20241120,NVDA,MSFT,peer_spillover,2024-11-14,2024-11-20,"""MSFT"" AI",2,2,ok
+NVDA_20241120,NVDA,AI export controls,regulation_spillover,2024-11-14,2024-11-20,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+NVDA_20241120,NVDA,AI regulation,regulation_spillover,2024-11-14,2024-11-20,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+NVDA_20250226,NVDA,NVIDIA Corporation,company_direct,2025-02-20,2025-02-26,"(""NVDA"" OR ""NVIDIA"" OR ""NVIDIA Corporation"") earnings AI",3,3,ok
+NVDA_20250226,NVDA,AI infrastructure demand,event_spillover,2025-02-20,2025-02-26,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+NVDA_20250226,NVDA,Generative AI product launches,event_spillover,2025-02-20,2025-02-26,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+NVDA_20250226,NVDA,AMD,peer_spillover,2025-02-20,2025-02-26,"""AMD"" AI",2,2,ok
+NVDA_20250226,NVDA,AMZN,peer_spillover,2025-02-20,2025-02-26,"""AMZN"" AI",2,2,ok
+NVDA_20250226,NVDA,GOOGL,peer_spillover,2025-02-20,2025-02-26,"""GOOGL"" AI",2,2,ok
+NVDA_20250226,NVDA,MSFT,peer_spillover,2025-02-20,2025-02-26,"""MSFT"" AI",2,2,ok
+NVDA_20250226,NVDA,AI export controls,regulation_spillover,2025-02-20,2025-02-26,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+NVDA_20250226,NVDA,AI regulation,regulation_spillover,2025-02-20,2025-02-26,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+NVDA_20250528,NVDA,NVIDIA Corporation,company_direct,2025-05-22,2025-05-28,"(""NVDA"" OR ""NVIDIA"" OR ""NVIDIA Corporation"") earnings AI",3,3,ok
+NVDA_20250528,NVDA,AI infrastructure demand,event_spillover,2025-05-22,2025-05-28,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+NVDA_20250528,NVDA,Generative AI product launches,event_spillover,2025-05-22,2025-05-28,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+NVDA_20250528,NVDA,AMD,peer_spillover,2025-05-22,2025-05-28,"""AMD"" AI",2,2,ok
+NVDA_20250528,NVDA,AMZN,peer_spillover,2025-05-22,2025-05-28,"""AMZN"" AI",2,2,ok
+NVDA_20250528,NVDA,GOOGL,peer_spillover,2025-05-22,2025-05-28,"""GOOGL"" AI",2,2,ok
+NVDA_20250528,NVDA,MSFT,peer_spillover,2025-05-22,2025-05-28,"""MSFT"" AI",2,2,ok
+NVDA_20250528,NVDA,AI export controls,regulation_spillover,2025-05-22,2025-05-28,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+NVDA_20250528,NVDA,AI regulation,regulation_spillover,2025-05-22,2025-05-28,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+NVDA_20250827,NVDA,NVIDIA Corporation,company_direct,2025-08-21,2025-08-27,"(""NVDA"" OR ""NVIDIA"" OR ""NVIDIA Corporation"") earnings AI",3,3,ok
+NVDA_20250827,NVDA,AI infrastructure demand,event_spillover,2025-08-21,2025-08-27,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+NVDA_20250827,NVDA,Generative AI product launches,event_spillover,2025-08-21,2025-08-27,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+NVDA_20250827,NVDA,AMD,peer_spillover,2025-08-21,2025-08-27,"""AMD"" AI",2,2,ok
+NVDA_20250827,NVDA,AMZN,peer_spillover,2025-08-21,2025-08-27,"""AMZN"" AI",2,2,ok
+NVDA_20250827,NVDA,GOOGL,peer_spillover,2025-08-21,2025-08-27,"""GOOGL"" AI",2,2,ok
+NVDA_20250827,NVDA,MSFT,peer_spillover,2025-08-21,2025-08-27,"""MSFT"" AI",2,2,ok
+NVDA_20250827,NVDA,AI export controls,regulation_spillover,2025-08-21,2025-08-27,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+NVDA_20250827,NVDA,AI regulation,regulation_spillover,2025-08-21,2025-08-27,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+NVDA_20251119,NVDA,NVIDIA Corporation,company_direct,2025-11-13,2025-11-19,"(""NVDA"" OR ""NVIDIA"" OR ""NVIDIA Corporation"") earnings AI",3,3,ok
+NVDA_20251119,NVDA,AI infrastructure demand,event_spillover,2025-11-13,2025-11-19,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+NVDA_20251119,NVDA,Generative AI product launches,event_spillover,2025-11-13,2025-11-19,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+NVDA_20251119,NVDA,AMD,peer_spillover,2025-11-13,2025-11-19,"""AMD"" AI",2,2,ok
+NVDA_20251119,NVDA,AMZN,peer_spillover,2025-11-13,2025-11-19,"""AMZN"" AI",2,2,ok
+NVDA_20251119,NVDA,GOOGL,peer_spillover,2025-11-13,2025-11-19,"""GOOGL"" AI",2,2,ok
+NVDA_20251119,NVDA,MSFT,peer_spillover,2025-11-13,2025-11-19,"""MSFT"" AI",2,2,ok
+NVDA_20251119,NVDA,AI export controls,regulation_spillover,2025-11-13,2025-11-19,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+NVDA_20251119,NVDA,AI regulation,regulation_spillover,2025-11-13,2025-11-19,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+NVDA_20260225,NVDA,NVIDIA Corporation,company_direct,2026-02-19,2026-02-25,"(""NVDA"" OR ""NVIDIA"" OR ""NVIDIA Corporation"") earnings AI",3,3,ok
+NVDA_20260225,NVDA,AI infrastructure demand,event_spillover,2026-02-19,2026-02-25,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+NVDA_20260225,NVDA,Generative AI product launches,event_spillover,2026-02-19,2026-02-25,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+NVDA_20260225,NVDA,AMD,peer_spillover,2026-02-19,2026-02-25,"""AMD"" AI",2,2,ok
+NVDA_20260225,NVDA,AMZN,peer_spillover,2026-02-19,2026-02-25,"""AMZN"" AI",2,2,ok
+NVDA_20260225,NVDA,GOOGL,peer_spillover,2026-02-19,2026-02-25,"""GOOGL"" AI",2,2,ok
+NVDA_20260225,NVDA,MSFT,peer_spillover,2026-02-19,2026-02-25,"""MSFT"" AI",2,2,ok
+NVDA_20260225,NVDA,AI export controls,regulation_spillover,2026-02-19,2026-02-25,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+NVDA_20260225,NVDA,AI regulation,regulation_spillover,2026-02-19,2026-02-25,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+PLTR_20240506,PLTR,Palantir Technologies,company_direct,2024-04-30,2024-05-06,"(""PLTR"" OR ""Palantir"" OR ""Palantir Technologies"") earnings AI",3,3,ok
+PLTR_20240506,PLTR,AI infrastructure demand,event_spillover,2024-04-30,2024-05-06,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+PLTR_20240506,PLTR,Generative AI product launches,event_spillover,2024-04-30,2024-05-06,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+PLTR_20240506,PLTR,AMZN,peer_spillover,2024-04-30,2024-05-06,"""AMZN"" AI",2,2,ok
+PLTR_20240506,PLTR,CRM,peer_spillover,2024-04-30,2024-05-06,"""CRM"" AI",2,2,ok
+PLTR_20240506,PLTR,MSFT,peer_spillover,2024-04-30,2024-05-06,"""MSFT"" AI",2,2,ok
+PLTR_20240506,PLTR,NVDA,peer_spillover,2024-04-30,2024-05-06,"""NVDA"" AI",2,2,ok
+PLTR_20240506,PLTR,AI export controls,regulation_spillover,2024-04-30,2024-05-06,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+PLTR_20240506,PLTR,AI regulation,regulation_spillover,2024-04-30,2024-05-06,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+PLTR_20240805,PLTR,Palantir Technologies,company_direct,2024-07-30,2024-08-05,"(""PLTR"" OR ""Palantir"" OR ""Palantir Technologies"") earnings AI",3,3,ok
+PLTR_20240805,PLTR,AI infrastructure demand,event_spillover,2024-07-30,2024-08-05,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+PLTR_20240805,PLTR,Generative AI product launches,event_spillover,2024-07-30,2024-08-05,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+PLTR_20240805,PLTR,AMZN,peer_spillover,2024-07-30,2024-08-05,"""AMZN"" AI",2,2,ok
+PLTR_20240805,PLTR,CRM,peer_spillover,2024-07-30,2024-08-05,"""CRM"" AI",2,2,ok
+PLTR_20240805,PLTR,MSFT,peer_spillover,2024-07-30,2024-08-05,"""MSFT"" AI",2,2,ok
+PLTR_20240805,PLTR,NVDA,peer_spillover,2024-07-30,2024-08-05,"""NVDA"" AI",2,2,ok
+PLTR_20240805,PLTR,AI export controls,regulation_spillover,2024-07-30,2024-08-05,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+PLTR_20240805,PLTR,AI regulation,regulation_spillover,2024-07-30,2024-08-05,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+PLTR_20241104,PLTR,Palantir Technologies,company_direct,2024-10-29,2024-11-04,"(""PLTR"" OR ""Palantir"" OR ""Palantir Technologies"") earnings AI",3,3,ok
+PLTR_20241104,PLTR,AI infrastructure demand,event_spillover,2024-10-29,2024-11-04,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+PLTR_20241104,PLTR,Generative AI product launches,event_spillover,2024-10-29,2024-11-04,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+PLTR_20241104,PLTR,AMZN,peer_spillover,2024-10-29,2024-11-04,"""AMZN"" AI",2,2,ok
+PLTR_20241104,PLTR,CRM,peer_spillover,2024-10-29,2024-11-04,"""CRM"" AI",2,2,ok
+PLTR_20241104,PLTR,MSFT,peer_spillover,2024-10-29,2024-11-04,"""MSFT"" AI",2,2,ok
+PLTR_20241104,PLTR,NVDA,peer_spillover,2024-10-29,2024-11-04,"""NVDA"" AI",2,2,ok
+PLTR_20241104,PLTR,AI export controls,regulation_spillover,2024-10-29,2024-11-04,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+PLTR_20241104,PLTR,AI regulation,regulation_spillover,2024-10-29,2024-11-04,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+PLTR_20250203,PLTR,Palantir Technologies,company_direct,2025-01-28,2025-02-03,"(""PLTR"" OR ""Palantir"" OR ""Palantir Technologies"") earnings AI",3,3,ok
+PLTR_20250203,PLTR,AI infrastructure demand,event_spillover,2025-01-28,2025-02-03,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+PLTR_20250203,PLTR,Generative AI product launches,event_spillover,2025-01-28,2025-02-03,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+PLTR_20250203,PLTR,AMZN,peer_spillover,2025-01-28,2025-02-03,"""AMZN"" AI",2,2,ok
+PLTR_20250203,PLTR,CRM,peer_spillover,2025-01-28,2025-02-03,"""CRM"" AI",2,2,ok
+PLTR_20250203,PLTR,MSFT,peer_spillover,2025-01-28,2025-02-03,"""MSFT"" AI",2,2,ok
+PLTR_20250203,PLTR,NVDA,peer_spillover,2025-01-28,2025-02-03,"""NVDA"" AI",2,2,ok
+PLTR_20250203,PLTR,AI export controls,regulation_spillover,2025-01-28,2025-02-03,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+PLTR_20250203,PLTR,AI regulation,regulation_spillover,2025-01-28,2025-02-03,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+PLTR_20250505,PLTR,Palantir Technologies,company_direct,2025-04-29,2025-05-05,"(""PLTR"" OR ""Palantir"" OR ""Palantir Technologies"") earnings AI",3,3,ok
+PLTR_20250505,PLTR,AI infrastructure demand,event_spillover,2025-04-29,2025-05-05,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+PLTR_20250505,PLTR,Generative AI product launches,event_spillover,2025-04-29,2025-05-05,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+PLTR_20250505,PLTR,AMZN,peer_spillover,2025-04-29,2025-05-05,"""AMZN"" AI",2,2,ok
+PLTR_20250505,PLTR,CRM,peer_spillover,2025-04-29,2025-05-05,"""CRM"" AI",2,2,ok
+PLTR_20250505,PLTR,MSFT,peer_spillover,2025-04-29,2025-05-05,"""MSFT"" AI",2,2,ok
+PLTR_20250505,PLTR,NVDA,peer_spillover,2025-04-29,2025-05-05,"""NVDA"" AI",2,2,ok
+PLTR_20250505,PLTR,AI export controls,regulation_spillover,2025-04-29,2025-05-05,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+PLTR_20250505,PLTR,AI regulation,regulation_spillover,2025-04-29,2025-05-05,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+PLTR_20250804,PLTR,Palantir Technologies,company_direct,2025-07-29,2025-08-04,"(""PLTR"" OR ""Palantir"" OR ""Palantir Technologies"") earnings AI",3,3,ok
+PLTR_20250804,PLTR,AI infrastructure demand,event_spillover,2025-07-29,2025-08-04,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+PLTR_20250804,PLTR,Generative AI product launches,event_spillover,2025-07-29,2025-08-04,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+PLTR_20250804,PLTR,AMZN,peer_spillover,2025-07-29,2025-08-04,"""AMZN"" AI",2,2,ok
+PLTR_20250804,PLTR,CRM,peer_spillover,2025-07-29,2025-08-04,"""CRM"" AI",2,2,ok
+PLTR_20250804,PLTR,MSFT,peer_spillover,2025-07-29,2025-08-04,"""MSFT"" AI",2,2,ok
+PLTR_20250804,PLTR,NVDA,peer_spillover,2025-07-29,2025-08-04,"""NVDA"" AI",2,2,ok
+PLTR_20250804,PLTR,AI export controls,regulation_spillover,2025-07-29,2025-08-04,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+PLTR_20250804,PLTR,AI regulation,regulation_spillover,2025-07-29,2025-08-04,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+PLTR_20251103,PLTR,Palantir Technologies,company_direct,2025-10-28,2025-11-03,"(""PLTR"" OR ""Palantir"" OR ""Palantir Technologies"") earnings AI",3,3,ok
+PLTR_20251103,PLTR,AI infrastructure demand,event_spillover,2025-10-28,2025-11-03,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+PLTR_20251103,PLTR,Generative AI product launches,event_spillover,2025-10-28,2025-11-03,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+PLTR_20251103,PLTR,AMZN,peer_spillover,2025-10-28,2025-11-03,"""AMZN"" AI",2,2,ok
+PLTR_20251103,PLTR,CRM,peer_spillover,2025-10-28,2025-11-03,"""CRM"" AI",2,2,ok
+PLTR_20251103,PLTR,MSFT,peer_spillover,2025-10-28,2025-11-03,"""MSFT"" AI",2,2,ok
+PLTR_20251103,PLTR,NVDA,peer_spillover,2025-10-28,2025-11-03,"""NVDA"" AI",2,2,ok
+PLTR_20251103,PLTR,AI export controls,regulation_spillover,2025-10-28,2025-11-03,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+PLTR_20251103,PLTR,AI regulation,regulation_spillover,2025-10-28,2025-11-03,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
+PLTR_20260202,PLTR,Palantir Technologies,company_direct,2026-01-27,2026-02-02,"(""PLTR"" OR ""Palantir"" OR ""Palantir Technologies"") earnings AI",3,3,ok
+PLTR_20260202,PLTR,AI infrastructure demand,event_spillover,2026-01-27,2026-02-02,AI infrastructure demand OR GPU demand OR data center spending,2,2,ok
+PLTR_20260202,PLTR,Generative AI product launches,event_spillover,2026-01-27,2026-02-02,generative AI launch OR model release OR AI partnership OR data center capex,2,2,ok
+PLTR_20260202,PLTR,AMZN,peer_spillover,2026-01-27,2026-02-02,"""AMZN"" AI",2,2,ok
+PLTR_20260202,PLTR,CRM,peer_spillover,2026-01-27,2026-02-02,"""CRM"" AI",2,2,ok
+PLTR_20260202,PLTR,MSFT,peer_spillover,2026-01-27,2026-02-02,"""MSFT"" AI",2,2,ok
+PLTR_20260202,PLTR,NVDA,peer_spillover,2026-01-27,2026-02-02,"""NVDA"" AI",2,2,ok
+PLTR_20260202,PLTR,AI export controls,regulation_spillover,2026-01-27,2026-02-02,AI export controls OR chip restrictions OR semiconductor restrictions,2,2,ok
+PLTR_20260202,PLTR,AI regulation,regulation_spillover,2026-01-27,2026-02-02,AI regulation OR antitrust OR AI safety OR AI law OR export controls,2,2,ok
